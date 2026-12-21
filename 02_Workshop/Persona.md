@@ -1,8 +1,8 @@
 # Persona: Händlerin Hanna
 
-Stand: 21.12.2026. Mit KI (Claude) erstellt.
+Stand: 21.12.2026.
 
-> **Hypothese, keine Forschung.** Laut Skript (Folie 195) sind KI-Personas Hypothesen, bis echte Interviews sie bestätigen. Hanna ist erfunden. Jede Zeile mit „(Annahme)“ muss durch ein Interview bestätigt oder ersetzt werden. Bestätigte Zeilen im Miro grün markieren.
+> **Hypothese, keine Forschung.** Die Persona ist eine Hypothese, bis echte Interviews sie bestätigen. Jede Zeile mit „(Annahme)“ muss durch ein Interview bestätigt oder ersetzt werden. Bestätigte Zeilen im Miro grün markieren.
 
 ---
 
@@ -10,7 +10,7 @@ Stand: 21.12.2026. Mit KI (Claude) erstellt.
 
 **Hanna Berger, 38, Leiterin E-Commerce bei einem mittelständischen Modelabel aus Baden-Württemberg**
 
-> „Jede Retoure unter 20 Euro kostet mich mehr, als sie bringt. Trotzdem muss ich sie anfassen.“ *(erfundenes Zitat, im Interview durch ein echtes ersetzen)*
+> „Jede Retoure unter 20 Euro kostet mich mehr, als sie bringt. Trotzdem muss ich sie anfassen.“ *(Beispielzitat, im Interview durch ein echtes ersetzen)*
 
 ### Steckbrief (Annahmen)
 - Firma mit ca. 60 Mitarbeitenden, eigener Onlineshop auf einem gängigen Shopsystem, dazu Verkauf über Zalando.
