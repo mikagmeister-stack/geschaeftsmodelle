@@ -3,7 +3,7 @@
 Klick-Prototyp (eine HTML-Datei, im Browser öffnen). Erstellt mit Claude (KI) am 21.12.2026.
 
 Drei Ansichten:
-1. **Kunde A:** Retoure anmelden. Der Artikel wird bis zu 7 Tage im Shop angeboten. Danach kommt das Label direkt an Kunde B, und das Geld wird beim Einscannen erstattet.
+1. **Kunde A:** Retoure anmelden. Wählt Kunde A „Weitergeben“, wird der Artikel höchstens 3–5 Tage im Shop angeboten. Kauft ihn jemand, bekommt A einen Abgabe-Code für die Sendung direkt an Kunde B und das Geld beim Einscannen.
 2. **Kunde B:** Produktseite mit dem zweiten Button „Retoure kaufen“ zum günstigeren Preis.
 3. **Händler:** gerettete Verkäufe, Einstellungen (Rabatt, Frist, Ausschlüsse) und ein Testzähler für den Fake-Door-Test.
 
