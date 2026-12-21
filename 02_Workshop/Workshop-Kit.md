@@ -34,17 +34,19 @@ Quelle: Skript Prof. Dr. A. Mitschele, „Grundlagen und Entwicklung von Geschä
 ---
 
 ## 2. Besser als die Konkurrenz
-Quellen: `01_Recherche/Retouren-Weiterleitung.md`. Angaben der Anbieter stammen von deren eigenen Websites (nur Suchtreffer).
+Quellen: siehe Recherche-Datei zur Retouren-Weiterleitung. Angaben der Anbieter stammen von deren eigenen Websites (nur Suchtreffer). Wie genau die Konkurrenz arbeitet, ist nicht im Detail geprüft.
 
 | | It Goes Forward (NL), Cahoot (US), toern (HH) | **Unser Ansatz** |
 |---|---|---|
-| Wer kauft weiter? | Nur Kunden, die zufällig denselben Artikel neu bestellen | **Offener Retourenpool:** Jeder in der Nähe kann Retouren mit Rabatt kaufen, auch shopübergreifend |
-| Warum kauft B? | B merkt nichts davon, bekommt normale Ware | **B bekommt einen klaren Rabatt**, vom Händler getragen |
-| Übergabe | Zweites Paket | **Lokal über Paketshop oder Abholstation**, kein zweites Paket. Dadurch lohnt es sich auch bei billigen Artikeln |
-| Billige Artikel | Lohnen sich kaum (Versand zu teuer, Annahme) | **Genau unser Fokus:** Artikel, bei denen Händler heute „behalt es“ sagen oder abschreiben |
+| Markt | NL, US, Hamburg (Reichweite nicht geprüft) | **Deutschland**, zugeschnitten auf deutsches Widerrufsrecht und das Vernichtungsverbot für Kleidung |
+| Wie findet B den Artikel? | Laut eigener Darstellung Abgleich mit neuen Bestellungen desselben Artikels | **Sichtbarer Button „Retoure kaufen“** neben „Kaufen“, mit klarem Rabatt |
+| Warum kauft B? | Bekommt den Artikel wie eine normale Bestellung | **Bewusste Entscheidung für einen günstigeren Preis.** Das spricht Schnäppchen- und Nachhaltigkeitskäufer an |
+| Für Kunde A | Wartet auf einen Treffer | Retoure wie gewohnt im Portal des Händlers, nur das Label ist neu |
 | Bezahlmodell | Software für den Shop | **Nur bei Erfolg:** Provision pro weitergegebenem Artikel (Muster „Performance-based Contracting“, Folie 212) |
 
-**Ein Satz für den Pitch:** „Andere leiten Retouren per Paket weiter. Wir machen Retouren zu einem Schnäppchen-Pool um die Ecke, und das lohnt sich sogar bei der 12-Euro-Bluse.“
+**Ein Satz für den Pitch:** „Aus zwei Paketen wird eins: Die Retoure geht nicht ins Lager, sondern direkt zum nächsten Kunden, der dafür bewusst ‚Retoure kaufen‘ geklickt hat.“
+
+**Was wir prüfen müssen, bevor wir „besser“ sagen:** Ob It Goes Forward oder toern schon einen sichtbaren Rabatt-Button anbieten. Dazu die Websites heute im Workshop kurz durchklicken.
 
 ---
 
@@ -94,7 +96,7 @@ Darunter: **Pains** (Ärger, Kosten, Risiken) und **Gains** (was sie sich wünsc
 **Kunde B: „Schnäppchen-Sami“, 29, Azubi-Ausbilder**
 - Kauft gern günstig, auch Retourenware, wenn sie neu ist (Hypothese).
 - Pain: Second-Hand-Plattformen kosten Zeit, Verhandeln nervt, Unsicherheit beim Zustand.
-- Gain: Neuware mit Rabatt, schnell und nah.
+- Gain: Neuware mit Rabatt, ohne Feilschen und mit den Rechten wie beim Händler.
 
 **Zahler: „Händlerin Hanna“, 38, E-Commerce-Leiterin eines mittelgroßen Modeshops**
 - Kämpft mit Retourenkosten und dem Vernichtungsverbot für Kleidung (große Firmen, seit 19.7.2026, Delegierte Verordnung (EU) 2026/296, https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX%3A32026R0296).
@@ -111,7 +113,7 @@ Beispiel, erst nach den Interviews bestätigen: „Händlerin Hanna braucht eine
 ---
 
 ## 7. Prototyp (35 Min.)
-- **Stufe 1, Papier (15 Min.):** Storyboard in drei Bildern: A meldet die Retoure an → Pool-Karte bei B → Händler-Dashboard.
+- **Stufe 1, Papier (15 Min.):** Storyboard in drei Bildern: A meldet die Retoure an → B sieht im Shop „Retoure kaufen, 20 % günstiger“ → A bekommt das Label zu B → Händler-Dashboard.
 - **Stufe 2, digital (20 Min.):** Klick-Prototyp oder Landingpage. Prompt laut Skript, Folie 219.
 - **Wizard of Oz:** Ein Teammitglied spielt die „App“ und schickt per Chat „Deine Jacke wurde reserviert, gib sie bis morgen im Paketshop ab“.
 - **Test mit einer anderen Gruppe:** zeigen, nicht erklären. Messt, ob jemand auf „Reservieren“ klickt.
@@ -119,15 +121,15 @@ Beispiel, erst nach den Interviews bestätigen: „Händlerin Hanna braucht eine
 ---
 
 ## 8. Schritt 7: Geschäftsmodell in fünf Sätzen (Entwurf)
-1. **Wer?** Onlinehändler mit vielen billigen Retouren zahlen. Nutzer sind Kunden, die zurückschicken, und Schnäppchenkäufer in der Nähe.
-2. **Was?** Retouren werden direkt an einen Käufer in der Nähe weitergegeben, ohne Lager, Prüfung und Vernichtung. Das ist besser als Nichtstun, wo der Artikel verschenkt oder teuer bearbeitet wird.
-3. **Wie digital?** Abgleich von Retouren und Käufern nach Ort, Zustandsprüfung per Foto mit KI, Abgabe-Code für den Paketshop.
-4. **Wert?** Provision nur bei erfolgreicher Weitergabe (Performance-based Contracting) als Zwei-Seiten-Plattform (Two-sided Market).
-5. **Risiko?** Ob Kunde B in der Nähe wirklich kauft. **Test:** Kleinanzeigen-Inserat „neuwertige Retoure, 30 % günstiger, heute abholbar“ für fünf echte Retouren aus dem Freundeskreis, eine Woche, unter 50 €.
+1. **Wer?** Onlinehändler mit vielen billigen Retouren zahlen. Nutzer sind Kunden, die zurückschicken, und preisbewusste Käufer im Shop desselben Händlers, deutschlandweit.
+2. **Was?** Retouren gehen direkt an den nächsten Käufer: ein Paket statt zwei, ohne Lager, Prüfung und Vernichtung. Das ist besser als Nichtstun, wo der Artikel verschenkt oder teuer bearbeitet wird.
+3. **Wie digital?** Anbindung an Retourenportal und Shop des Händlers, Zustandsprüfung per Foto mit KI, Versandlabel direkt zu Kunde B.
+4. **Wert?** Provision nur bei erfolgreicher Weitergabe (Performance-based Contracting) eingebaut in den Shop des Händlers.
+5. **Risiko?** Ob Kunden den Button „Retoure kaufen“ wirklich nutzen. **Test:** Landingpage mit zwei Preisen (neu und Retoure), Klicks auf beide Buttons zählen (Fake-Door-Test), eine Woche, unter 50 €.
 
 ---
 
 ## 9. Red Team: die drei schwächsten Annahmen
 1. **Händler machen mit:** Sie geben Kontrolle über Ware ab. Test: zwei Gespräche mit E-Commerce-Leuten aus den Praxisbetrieben.
-2. **Kunde A macht mit:** Weitergeben ist mehr Aufwand als ein Retourenlabel. Test: Freundeskreis fragen, ob sie die nächste Retoure lieber selbst übergeben würden, und zählen, wer es wirklich tut.
+2. **Kunde A macht mit:** Er muss ein paar Tage warten, bis ein Käufer da ist, und will sein Geld sofort. Test: im Interview fragen, wie lange er höchstens warten würde, und ob ein kleiner Gutschein das ändert.
 3. **Recht und Vertrauen:** Widerrufsrecht und Gewährleistung für B, Betrug durch A (Steine statt Ware). Test: Händlerbund-Leitfaden lesen oder einen Juristen im Praxisbetrieb fragen.

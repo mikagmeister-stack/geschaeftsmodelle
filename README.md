@@ -4,7 +4,7 @@ Gruppenprojekt im Modul Geschäftsmodelle (DHBW), Design-Thinking-Workshop am 21
 
 **Idee in einem Satz:** Statt eine Retoure ins Lager zu schicken, geht sie direkt an einen Käufer in der Nähe. Kunde A bekommt sein Geld voll zurück, Kunde B bekommt Rabatt, der Händler trägt den Rabatt und spart dafür die Retourenkosten.
 
-**Unser Fokus:** billige Artikel und lokale Übergabe (Paketshop oder Abholstation), weil sich ein zweiter Paketversand dort nicht lohnt.
+**So funktioniert es (Stand 21.12.2026):** B2B-Software für Onlinehändler in Deutschland. Für Kunde A läuft die Retoure wie gewohnt über das Retourenportal des Händlers, nur das Versandlabel geht an Kunde B. Kunde B kauft im Shop des Händlers über den Button „Retoure kaufen“ zum günstigeren Preis. Aus zwei Paketen wird eins.
 
 ## Inhalt
 | Ordner | Inhalt |

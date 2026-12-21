@@ -5,6 +5,12 @@ Stand: 21.12.2026. Idee der Gruppe am Workshoptag, von Claude geprüft und ausge
 ## Die Idee in einem Satz
 Statt eine Retoure ins Lager zu schicken, bleibt sie kurz beim Kunden A und geht direkt an Kunde B, der denselben Artikel will. Der Händler genehmigt das, wir bekommen eine Provision.
 
+## Entscheidung der Gruppe (21.12.2026)
+- **Markt:** ganz Deutschland, Versand per Paket. Die lokale Variante weiter unten ist verworfen.
+- **Kunde:** Unser Kunde ist der Onlinehändler (B2B-Software). Für Kunde A läuft die Retoure wie gewohnt über das Retourenportal des Händlers. Er bekommt nur ein anderes Versandlabel.
+- **Kunde B** kauft im Shop des Händlers über einen zweiten Button neben „Kaufen“: „Retoure kaufen“ zum günstigeren Preis.
+- **Wichtigster Sparhebel:** Aus zwei Sendungen (A → Lager, Lager → B) wird eine (A → B). Dazu entfallen Prüfung, Umpacken und Einlagerung im Lager. Daraus zahlt der Händler den Rabatt.
+
 ## Ehrlicher Befund
 - **Das Prinzip existiert schon:**
   - It Goes Forward (Rotterdam, seit 2023) für Mode-Shops: Kunde A behält den Artikel, bis eine neue Bestellung derselben Variante kommt, dann gibt es ein Etikett direkt zu B [1].
@@ -14,7 +20,7 @@ Statt eine Retoure ins Lager zu schicken, bleibt sie kurz beim Kunden A und geht
 - **Für billige Artikel gibt es eine Abkürzung:** Amazon und Walmart erstatten bei billigen Artikeln teils, ohne die Ware zurückzunehmen („returnless refund“, „Keep It“) [6]. Dann bleibt der Artikel bei A, oft ungenutzt.
 - **Warum jetzt:** Große Firmen dürfen seit 19.7.2026 unverkaufte Kleidung und Schuhe nicht mehr vernichten (Delegierte Verordnung (EU) 2026/296, https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX%3A32026R0296, abgerufen 17.12.2026).
 
-## Wo eure Version neu sein kann: billige Artikel, lokal
+## Erste Variante, verworfen am 21.12.2026: billige Artikel, lokal
 Die vorhandenen Anbieter verschicken weiter per Paket. Bei einem Artikel für 12 € frisst ein zweiter Versand für ca. 5 € (Annahme) den Vorteil. Genau dort landen heute „Keep It“ und Vernichtung.
 
 **Vorschlag „Retourenpool um die Ecke“:**
@@ -55,7 +61,7 @@ Die vorhandenen Anbieter verschicken weiter per Paket. Bei einem Artikel für 12
 
 ## Prototyp für heute
 1. Kundensicht A: „Retoure anmelden“ → „Du kannst den Artikel behalten oder in den Pool geben“ → Fotos → Abgabe-Code.
-2. Kundensicht B: Karte mit Artikeln aus dem Pool in der Nähe, Preis, „Reservieren“.
+2. Kundensicht B: Produktseite im Shop des Händlers mit Button „Retoure kaufen, 20 % günstiger“.
 3. Händlersicht: Dashboard „diesen Monat 312 Retouren nicht verschickt, 2.900 € gespart, 0 Teile vernichtet“ (Beispielzahlen).
 
 ## Interviewfragen für heute
