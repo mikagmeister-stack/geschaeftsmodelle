@@ -1,6 +1,6 @@
 # Workshop-Kit: Retouren direkt zum nächsten Kunden
 
-Stand: 21.12.2026. Erstellt mit Claude (KI). Laut Skript im Miro als KI-Beitrag markieren und die Prompts dokumentieren (Folie 190, 195).
+Stand: 21.12.2026, Zielgruppe auf Shopify-Dropshipper umgestellt. Erstellt mit Claude (KI). Laut Skript im Miro als KI-Beitrag markieren und die Prompts dokumentieren (Folie 190, 195).
 
 ---
 
@@ -26,10 +26,15 @@ Quelle: Skript Prof. Dr. A. Mitschele, „Grundlagen und Entwicklung von Geschä
 ---
 
 ## 1. Challenge und erste Frage
-**Challenge:** Wie könnten wir Online-Händlern helfen, Retouren günstiger Artikel weiterzuverkaufen, bevor sie zurück ins Lager reisen?
+**Zielgruppe seit 21.12.2026:** kleine Shopify-Shops ohne eigenes Lager (Dropshipping). Begründung in `02_Workshop/Struktur.md`.
 
-**Entwurf „Wie könnten wir …“** (nach den Interviews anpassen):
-- Wie könnten wir dafür sorgen, dass ein nicht passender Artikel direkt bei jemandem landet, der ihn will, ohne dass Kunde A mehr Aufwand hat als bei einer normalen Retoure?
+**Challenge:** Wie könnten wir kleinen Dropshipping-Shops helfen, angemeldete Retouren noch zu verkaufen, statt sie abzuschreiben?
+
+**„Wie könnten wir …“** (nach den Interviews anpassen):
+- Wie könnten wir dafür sorgen, dass eine Retoure direkt bei einem neuen Käufer im selben Shop landet, ohne dass Kunde A länger auf sein Geld wartet als bei einer normalen Retoure?
+- Wie könnten wir Käufer dazu bringen, bewusst eine Retoure zu kaufen statt Neuware aus China?
+
+**Warum das ein echtes Problem ist (Hypothese, aus Quellen abgeleitet):** Dropshipper schicken Retouren fast nie nach China zurück. Bei billigen Artikeln erstatten sie das Geld und lassen den Kunden den Artikel behalten, bei teureren geht die Ware an eine Adresse im Inland (Dropified, https://www.dropified.com/blog/how-to-take-care-of-returns-with-dropshipping; Doba, https://www.doba.com/blog/start-dropshipping/how-to-start/mastering-dropshipping-returns-from-china-a-pro-guide-39001; beide abgerufen 21.12.2026, nur Suchtreffer). Der Artikel ist dann für den Shop meist verloren.
 
 ---
 
@@ -62,12 +67,12 @@ Fragetechnik laut Skript: offene Fragen, Geschichten erzählen lassen, 5 x Warum
 4. „Erzähl vom letzten Mal, als du etwas gebraucht oder als Retoure gekauft hast. Wo, und warum dort?“
 5. „Stell dir vor, die Jacke, die du zurückschicken willst, holt jemand aus deiner Nähe ab. Was geht dir als Erstes durch den Kopf?“ (erst am Ende fragen, sonst lenkt sie)
 
-### B) Händler oder E-Commerce, also der Zahler (Kollegen im Praxisbetrieb, eigene Ausbildungsbetriebe)
-1. „Erzähl, was mit einer Retoure passiert, vom Paketeingang bis zurück im Regal.“
-2. „Was passiert bei euch mit Retouren unter etwa 15 €?“
-3. „Wann habt ihr zuletzt Kunden gesagt, sie sollen den Artikel einfach behalten? Warum?“
-4. „Was kostet euch eine Retoure ungefähr, und wer bei euch weiß das genau?“
-5. „Was müsste passieren, damit ihr einem Kunden erlaubt, einen Artikel direkt weiterzugeben?“
+### B) Shop-Betreiber, also der Zahler (Dropshipper oder kleine Shopify-Shops aus dem Bekanntenkreis oder Praxisbetrieb)
+1. „Erzähl, was bei dir passiert, wenn ein Kunde etwas zurückgeben will.“
+2. „Wann hast du zuletzt gesagt: Behalt es einfach? Warum?“
+3. „Was kosten dich Retouren im Monat ungefähr, und woher weißt du das?“
+4. „Wie oft verkaufst du denselben Artikel in einer Woche?“
+5. „Was müsste passieren, damit du einen Artikel direkt von einem Kunden zum nächsten schicken lässt?“
 
 **Nachfragen:** „Warum?“, „Wie genau?“, „Zeig mal“. Nie fragen: „Würdest du das nutzen?“
 
@@ -85,51 +90,57 @@ Darunter: **Pains** (Ärger, Kosten, Risiken) und **Gains** (was sie sich wünsc
 ---
 
 ## 5. Persona-Entwürfe (Hypothesen, nach den Interviews überschreiben)
-> Alles in diesem Abschnitt ist KI-generiert und unbelegt. Jede Zeile muss durch ein echtes Interview bestätigt oder ersetzt werden.
+> Alles in diesem Abschnitt ist KI-generiert und unbelegt. Ausführliche Fassung: `02_Workshop/Persona.md`. Die frühere Persona „Händlerin Hanna, Modelabel“ ist durch den Wechsel der Zielgruppe ersetzt.
+
+**Zahler: „Dropshipper Dennis“, 26, betreibt nebenbei einen Shopify-Shop für Wohn-Gadgets**
+- Kein eigenes Lager, Ware kommt direkt vom Lieferanten aus China (Annahme).
+- Pain: Bei Retouren zahlt er die Erstattung und verliert meist auch den Artikel (Hypothese).
+- Gain: Retouren werden doch noch verkauft, ohne dass er ein Paket anfasst. Er zahlt nur bei Erfolg.
 
 **Kunde A: „Retouren-Rina“, 24, duale Studentin**
-- Bestellt Kleidung oft in zwei Größen und schickt eine zurück (Hypothese).
-- Pain: Paketshop-Gang, auf das Geld warten, schlechtes Gewissen wegen Müll.
+- Pain: Paketshop-Gang, auf das Geld warten.
 - Gain: Geld schnell zurück, so wenig Aufwand wie möglich.
-- Zitat-Platzhalter: „…“ (aus dem Interview einsetzen)
+- Offene Frage: Hebt sie den Artikel bis zu 7 Tage auf, wenn ihr Geld nicht später kommt als sonst?
 
 **Kunde B: „Schnäppchen-Sami“, 29, Azubi-Ausbilder**
-- Kauft gern günstig, auch Retourenware, wenn sie neu ist (Hypothese).
-- Pain: Second-Hand-Plattformen kosten Zeit, Verhandeln nervt, Unsicherheit beim Zustand.
-- Gain: Neuware mit Rabatt, ohne Feilschen und mit den Rechten wie beim Händler.
-
-**Zahler: „Händlerin Hanna“, 38, E-Commerce-Leiterin eines mittelgroßen Modeshops**
-- Kämpft mit Retourenkosten und dem Vernichtungsverbot für Kleidung (große Firmen, seit 19.7.2026, Delegierte Verordnung (EU) 2026/296, https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX%3A32026R0296).
-- Pain: Retouren fressen die Marge, billige Artikel lohnen die Bearbeitung nicht.
-- Gain: weniger Retouren im Lager, trotzdem verkauft, eine gute Nachhaltigkeitsgeschichte.
+- Pain: Lange Lieferzeit aus China, Unsicherheit bei Second-Hand.
+- Gain: ungenutzter Artikel mit Rabatt, in ein bis drei Tagen da, mit vollen Rechten beim Shop (Hypothese).
 
 ---
 
 ## 6. Standpunkt (Vorlage)
 „[Persona] braucht [Bedürfnis], weil [Erkenntnis aus dem Interview].“
 
-Beispiel, erst nach den Interviews bestätigen: „Händlerin Hanna braucht einen Weg, billige Retouren zu verkaufen, ohne sie anzufassen, weil jede Bearbeitung mehr kostet, als der Artikel wert ist.“
+Entwurf, erst nach den Interviews bestätigen: „Dropshipper Dennis braucht einen Weg, angemeldete Retouren noch zu verkaufen, ohne Pakete anzufassen, weil der Rückversand nach China sich nicht lohnt und er die Ware heute meist verliert.“
 
 ---
 
 ## 7. Prototyp (35 Min.)
-- **Stufe 1, Papier (15 Min.):** Storyboard in drei Bildern: A meldet die Retoure an → B sieht im Shop „Retoure kaufen, 20 % günstiger“ → A bekommt das Label zu B → Händler-Dashboard.
-- **Stufe 2, digital (20 Min.):** Klick-Prototyp oder Landingpage. Prompt laut Skript, Folie 219.
-- **Wizard of Oz:** Ein Teammitglied spielt die „App“ und schickt per Chat „Deine Jacke wurde reserviert, gib sie bis morgen im Paketshop ab“.
-- **Test mit einer anderen Gruppe:** zeigen, nicht erklären. Messt, ob jemand auf „Reservieren“ klickt.
+Drei Bildschirme (Klick-Prototyp baut die Hauptsession, Ablage im Repo unter `03_Prototyp/`):
+1. **Produktseite im Shop (Sicht B):** normaler Preis und darunter „Retoure kaufen, 20 % günstiger, kommt direkt von einem anderen Kunden“. Der Button erscheint nur, solange eine Retoure dieses Artikels offen ist.
+2. **Retoure anmelden (Sicht A):** „Dein Artikel hat einen neuen Käufer. Hier ist dein Label, dein Geld kommt beim Einscannen.“
+3. **Händler-Dashboard:** gerettete Retouren, Umsatz aus Retouren, offene Angebote, Einstellungen (Rabatt, Wartefrist).
+
+**Regeln für den Prototyp (nicht weiter diskutieren):** höchstens 7 Tage Wartezeit, danach normale Regel des Shops · Geld für A beim Einscannen des Pakets an B · Shop bleibt Verkäufer, B hat volle Rechte · Rabatt stellt der Händler ein · keine Kosmetik, Unterwäsche, Lebensmittel.
+
+**Wizard of Oz:** Ein Teammitglied spielt die „App“ und schickt per Chat „Dein Artikel hat einen Käufer, gib das Paket bis morgen im Paketshop ab“.
+
+**Test mit einer anderen Gruppe (15 Min.):** Nur Bildschirm 1 zeigen, nichts erklären. Zählen, wer auf „Retoure kaufen“ klickt und wer auf „In den Warenkorb“, und notieren, was die Leute dazu sagen.
 
 ---
 
 ## 8. Schritt 7: Geschäftsmodell in fünf Sätzen (Entwurf)
-1. **Wer?** Onlinehändler mit vielen billigen Retouren zahlen. Nutzer sind Kunden, die zurückschicken, und preisbewusste Käufer im Shop desselben Händlers, deutschlandweit.
-2. **Was?** Retouren gehen direkt an den nächsten Käufer: ein Paket statt zwei, ohne Lager, Prüfung und Vernichtung. Das ist besser als Nichtstun, wo der Artikel verschenkt oder teuer bearbeitet wird.
-3. **Wie digital?** Anbindung an Retourenportal und Shop des Händlers, Zustandsprüfung per Foto mit KI, Versandlabel direkt zu Kunde B.
-4. **Wert?** Provision nur bei erfolgreicher Weitergabe (Performance-based Contracting) eingebaut in den Shop des Händlers.
-5. **Risiko?** Ob Kunden den Button „Retoure kaufen“ wirklich nutzen. **Test:** Landingpage mit zwei Preisen (neu und Retoure), Klicks auf beide Buttons zählen (Fake-Door-Test), eine Woche, unter 50 €.
+1. **Wer?** Kleine Shopify-Shops ohne eigenes Lager (Dropshipping) zahlen. Nutzer sind Kunden, die zurückgeben, und preisbewusste Käufer im selben Shop, zunächst in Deutschland.
+2. **Was?** Eine angemeldete Retoure wird im Shop als „Retoure kaufen“ mit Rabatt angeboten und geht direkt von Kunde A zu Kunde B. Besser als heute, wo der Artikel meist verschenkt wird oder teuer zurückreist.
+3. **Wie digital?** Shopify-App: Sie erfährt über die Shopify-Schnittstelle von angefragten Retouren (Webhook `returns/request`, Shopify Developer Docs, https://shopify.dev/docs/apps/build/orders-fulfillment/returns-apps, abgerufen 21.12.2026), blendet den Button ein und erstellt das Versandlabel von A zu B.
+4. **Wert?** Provision nur bei erfolgreicher Weitergabe (Performance-based Contracting, Folie 212). Prototyp-Annahme: 2 € pro Weitergabe.
+5. **Risiko?** Ob Kunden bewusst eine Retoure kaufen. **Test:** Produktseite mit zwei Buttons (Neuware und Retoure), Klicks auf beide zählen (Fake-Door-Test), eine Woche, unter 50 €.
 
 ---
 
 ## 9. Red Team: die drei schwächsten Annahmen
-1. **Händler machen mit:** Sie geben Kontrolle über Ware ab. Test: zwei Gespräche mit E-Commerce-Leuten aus den Praxisbetrieben.
-2. **Kunde A macht mit:** Er muss ein paar Tage warten, bis ein Käufer da ist, und will sein Geld sofort. Test: im Interview fragen, wie lange er höchstens warten würde, und ob ein kleiner Gutschein das ändert.
-3. **Recht und Vertrauen:** Widerrufsrecht und Gewährleistung für B, Betrug durch A (Steine statt Ware). Test: Händlerbund-Leitfaden lesen oder einen Juristen im Praxisbetrieb fragen.
+1. **Kunde B kauft eine Retoure von einer Privatperson.** Größtes Risiko. Test: Fake-Door-Test mit dem Prototyp, Klickquote „Retoure kaufen“ gegen „In den Warenkorb“.
+2. **Kunde A wartet bis zu 7 Tage.** Test: im Interview fragen, wie lange er höchstens warten würde, wenn das Geld nicht später kommt als sonst.
+3. **Kleine Shops haben genug Nachfrage.** Ein Dropshipper verkauft vielleicht nicht jede Woche denselben Artikel (Annahme). Test: zwei Gespräche mit Shop-Betreibern, wie viele Bestellungen pro Artikel sie haben.
+
+**Weitere Haken für den Pitch:** Betrug durch A (leeres Paket), Zustand ohne Prüfung im Lager, Widerrufsrecht für B im Detail, große Retouren-Apps könnten die Funktion kopieren, toern ist vom Peer-to-Peer-Modell abgerückt (Grund unbekannt, siehe Recherche).

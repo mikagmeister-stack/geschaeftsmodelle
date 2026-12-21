@@ -1,78 +1,81 @@
-# Persona: Händlerin Hanna
+# Persona: Dropshipper Dennis
 
-Stand: 21.12.2026.
+Stand: 21.12.2026. Ersetzt die Persona „Händlerin Hanna“ (liegt als ältere Version in `archiv/Persona_Haendlerin.md`). Grund: Die Gruppe richtet sich jetzt an kleine Shopify-Shops ohne eigenes Lager (siehe `Struktur.md`).
 
-> **Hypothese, keine Forschung.** Die Persona ist eine Hypothese, bis echte Interviews sie bestätigen. Jede Zeile mit „(Annahme)“ muss durch ein Interview bestätigt oder ersetzt werden. Bestätigte Zeilen im Miro grün markieren.
+> **Hypothese, keine Forschung.** Die Persona wurde mit KI (Claude) erstellt. Laut Skript (Folie 195) sind KI-Personas Hypothesen, bis echte Nutzer sie bestätigen. Jede Zeile mit „(Annahme)“ muss durch ein Interview bestätigt oder ersetzt werden. Bestätigte Zeilen im Miro grün markieren.
 
 ---
 
-## Hauptpersona: die Zahlerin
+## Hauptpersona: der Zahler
 
-**Hanna Berger, 38, Leiterin E-Commerce bei einem mittelständischen Modelabel aus Baden-Württemberg**
+**Dennis Krämer, 26, betreibt neben dem Job einen Shopify-Shop für Wohn-Gadgets und LED-Deko (Dropshipping)**
 
-> „Jede Retoure unter 20 Euro kostet mich mehr, als sie bringt. Trotzdem muss ich sie anfassen.“ *(Beispielzitat, im Interview durch ein echtes ersetzen)*
+> „Wenn jemand etwas zurückgeben will, sag ich meistens: Behalt es einfach. Der Rückversand nach China kostet mehr als das Teil.“ *(Beispielzitat, im Interview durch ein echtes ersetzen)*
 
 ### Steckbrief (Annahmen)
-- Firma mit ca. 60 Mitarbeitenden, eigener Onlineshop auf einem gängigen Shopsystem, dazu Verkauf über Zalando.
-- Verantwortet Shop, Versand und Retouren. Ihr Team: drei Leute im Lager, eine Person im Kundenservice.
-- Berichtet an die Geschäftsführung, die vor allem auf Marge und Kosten schaut.
+- Ein-Mann-Shop auf Shopify, verkauft in Deutschland, Österreich und der Schweiz.
+- Hat kein eigenes Lager. Bestellungen gehen automatisch an einen Lieferanten oder Agenten in China, der direkt an den Kunden schickt.
+- Lieferzeit zum Kunden: rund ein bis zwei Wochen (Annahme).
+- Verkaufspreise meist zwischen 20 und 60 €, Einkauf beim Lieferanten deutlich darunter (Annahme).
+- Macht Marketing über TikTok- und Meta-Anzeigen, arbeitet abends und am Wochenende am Shop (Annahme).
 
-### Ihr Alltag
-- Morgens kommen Retourenpakete an. Jedes wird geöffnet, geprüft, gefaltet, neu verpackt und eingebucht (Annahme).
-- Bei billigen Artikeln lohnt sich das kaum. Manche lässt sie Kunden einfach behalten (Annahme).
-- Saisonware kommt oft zu spät zurück und lässt sich dann nur noch reduziert verkaufen (Annahme).
+### Was heute mit einer Retoure passiert
+- **Billige Artikel:** Er erstattet das Geld und lässt den Kunden den Artikel behalten. Anleitungen für Dropshipper empfehlen genau das („Returnless Refund“), weil sich der Rückversand nicht lohnt [1][2].
+- **Teurere Artikel:** Der Kunde schickt an eine Adresse im Inland, z. B. an Dennis selbst oder einen Retourendienstleister. Zurück nach China geht fast nie etwas [1][2][3].
+- **Folge (Hypothese):** Der Artikel ist für Dennis meist ganz verloren. Er zahlt die Erstattung und hat nichts mehr, das er verkaufen kann.
 
 ### Ziele
-1. Retourenkosten senken, ohne die kostenlose Rücksendung abzuschaffen (Annahme).
-2. Weniger Arbeit im Lager, das Team ist ausgelastet (Annahme).
-3. Eine glaubwürdige Nachhaltigkeitsgeschichte für Kunden und Geschäftsführung.
+1. Weniger Geld durch Retouren verlieren (Annahme).
+2. Keinen Aufwand mit Paketen: Er will kein Lager im Wohnzimmer (Annahme).
+3. Gute Bewertungen behalten, denn Ärger bei Retouren führt zu schlechten Rezensionen (Annahme).
 
 ### Pains
-- **Kosten:** Eine Retoure kostet Händler je nach Studie im Schnitt rund 11 € bzw. 19,51 € [1].
-- **Doppelter Weg:** Die Ware reist zurück ins Lager und später wieder raus zum nächsten Kunden.
-- **Regulierung kommt näher:** Große Firmen dürfen unverkaufte Kleidung seit 19.7.2026 nicht mehr vernichten, mittlere ab 19.7.2030 [2]. Hanna will vorbereitet sein (Annahme).
-- **Keine Zeit für neue Tools:** Neue Software muss sich ohne IT-Projekt einbinden lassen (Annahme).
+- **Totalverlust:** Erstattung zahlen und den Artikel nicht zurückbekommen (Hypothese, aus [1][2] abgeleitet).
+- **Lange Lieferzeit:** Kunden warten Wochen auf Ware aus China, ein Teil davon bestellt deshalb gar nicht erst (Annahme).
+- **Kein Überblick:** Er weiß nicht genau, was ihn Retouren im Monat kosten (Annahme).
+- **Wenig Zeit und kein Entwickler:** Neue Funktionen müssen als App aus dem Shopify App Store laufen, ohne Programmieren (Annahme).
 
 ### Gains
-- Retouren, die das Lager nie sehen, aber trotzdem verkauft werden.
-- Eine Zahl für die Geschäftsführung: „Diesen Monat X Retouren direkt weitergegeben, Y € gespart.“
-- Neue Käufer, denen der volle Preis zu hoch war.
+- Eine Retoure, die er sonst abschreiben würde, wird doch noch verkauft.
+- Kunde B bekommt den Artikel in ein bis drei Tagen aus Deutschland statt in Wochen aus China. Das ist ein Verkaufsargument (Hypothese).
+- Er zahlt nur, wenn es klappt (Provision pro Weitergabe).
 
 ### Jobs to be done
-- „Wenn eine Retoure angemeldet wird, will ich sofort wissen, ob es sich lohnt, sie zurückzuholen.“
-- „Wenn ich der Geschäftsführung berichte, will ich zeigen, dass Retouren weniger kosten als letztes Quartal.“
+- „Wenn ein Kunde eine Retoure anmeldet, will ich nicht mein Geld und die Ware verlieren.“
+- „Wenn ich eine neue App installiere, will ich, dass sie in zehn Minuten läuft.“
 
-### Was sie bei uns zögern lässt (Annahmen, im Interview prüfen)
-- „Ich sehe die Ware nicht, bevor sie zum nächsten Kunden geht. Was, wenn sie kaputt ist?“
-- „Bekommt der neue Kunde trotzdem alle Rechte? Wer haftet?“
-- „Passt das zu meinem Shopsystem und meinem Retourenportal?“
-- „Lohnt sich das bei meinem Volumen überhaupt?“
+### Was ihn zögern lässt (Annahmen, im Interview prüfen)
+- „Was, wenn Kunde A ein leeres Paket oder etwas Kaputtes verschickt? Dann habe ich zwei unzufriedene Kunden.“
+- „Kauft überhaupt jemand eine Retoure in meinem kleinen Shop? Ich habe nicht jeden Tag Bestellungen desselben Artikels.“
+- „Wer haftet gegenüber Kunde B?“
+- „Was kostet mich die App, wenn nichts weitergegeben wird?“
 
-### Wo man sie erreicht (Annahmen)
-Händlerverbände wie bevh und Händlerbund, Communities der Shopsysteme, E-Commerce-Messen, LinkedIn.
+### Wo man ihn erreicht (Annahmen)
+Shopify App Store, Dropshipping-Communities auf YouTube, TikTok und Discord, Facebook-Gruppen für E-Commerce-Gründer.
 
 ---
 
 ## Nebenpersonas (kurz)
 
 **Kunde A: „Retouren-Rina“, 24, duale Studentin**
-- Bestellt Kleidung oft in zwei Größen und schickt eine zurück (Annahme).
+- Bestellt online, was ihr in Anzeigen auffällt, und gibt zurück, was nicht gefällt (Annahme).
 - Will: Geld schnell zurück und so wenig Aufwand wie möglich.
-- Für uns entscheidend: Ist sie bereit, ein paar Tage auf ein Label zu Kunde B zu warten?
+- Für uns entscheidend: Macht sie mit, wenn sie den Artikel bis zu 7 Tage aufheben muss, bevor ein Käufer da ist? Regel im Prototyp: Ihr Geld kommt, sobald das Paket an Kunde B eingescannt ist. Das ist nicht später als bei einer normalen Retoure (Hypothese).
 
 **Kunde B: „Schnäppchen-Sami“, 29, Azubi-Ausbilder**
 - Kauft gern günstig und kennt Rabattware von Amazon (Annahme).
-- Will: Neuware mit Rabatt, ohne Feilschen, mit vollen Rechten beim Händler.
-- Für uns entscheidend: Klickt er auf „Retoure kaufen“, wenn er weiß, dass der Artikel von einer Privatperson kommt?
+- Will: einen ungenutzten Artikel mit Rabatt, schnell geliefert, mit vollen Rechten beim Shop.
+- Für uns entscheidend: Klickt er auf „Retoure kaufen“, wenn er weiß, dass der Artikel von einer Privatperson kommt? Das ist die wichtigste Hypothese des ganzen Projekts.
 
 ---
 
 ## Was die Interviews klären müssen
-1. Wie viel kostet eine Retoure bei euch wirklich, und wer weiß das?
-2. Was passiert heute mit Retouren unter 20 €?
-3. Würdet ihr Ware weiterschicken lassen, die ihr nicht selbst geprüft habt? Was müsste dafür gegeben sein?
-4. Was hat euch bei der letzten neuen Software für Shop oder Versand überzeugt?
+1. An Dropshipper oder kleine Shop-Betreiber: „Was passiert bei dir, wenn jemand etwas zurückschicken will?“
+2. „Wie oft lässt du Kunden den Artikel einfach behalten? Was kostet dich das im Monat?“
+3. „Würdest du einen Artikel direkt von einem Kunden zum nächsten schicken lassen? Was müsste dafür gegeben sein?“
+4. An Online-Käufer: „Hast du schon mal bewusst etwas als Retoure oder B-Ware gekauft? Warum oder warum nicht?“
 
-## Quellen
-1. t-online zu Retouren 2018: https://www.t-online.de/digital/internet/id_85660274/online-handel-deutsche-schicken-knapp-500-millionen-artikel-zurueck.html und Öko-Test: https://www.oekotest.de/geld-versicherungen/500-Millionen-Artikel-wurden-2018-zurueckgeschickt-_600937_1.html (Abruf 21.12.2026, nur Suchtreffer; welche Quelle welchen Wert nennt, ist nicht eindeutig)
-2. Delegierte Verordnung (EU) 2026/296 und Umweltbundesamt zum Vernichtungsverbot: https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX%3A32026R0296 und https://www.umweltbundesamt.de/themen/wirtschaft-konsum/produkte/oekodesign/oekodesign-verordnung/vernichtungsverbot-transparenzpflicht-fuer (Abruf 17.12.2026, gelesen)
+## Quellen (Abruf 21.12.2026, nur Suchtreffer gelesen, meist Anbieter-Blogs mit Eigeninteresse)
+1. Dropified, Umgang mit Retouren im Dropshipping („Returnless“-Strategie): https://www.dropified.com/blog/how-to-take-care-of-returns-with-dropshipping
+2. Doba, Retouren aus China im Dropshipping: https://www.doba.com/blog/start-dropshipping/how-to-start/mastering-dropshipping-returns-from-china-a-pro-guide-39001
+3. Europäisches Verbraucherzentrum Deutschland, Rücksendung nach China: https://www.evz.de/en/topics/internet-shopping/online-shopping/returning-goods-china/
