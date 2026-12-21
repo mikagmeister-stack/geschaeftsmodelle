@@ -7,7 +7,7 @@ Stand: 21.12.2026. Erstellt mit Claude (KI). Laut Skript (Folie 190) gehören au
 - Hypothesen stehen auf **gelben** Zetteln. Durch ein echtes Interview bestätigte Aussagen kommen auf **grüne** Zettel.
 - Nichts von anderen Gruppenmitgliedern löschen oder überschreiben, nur daneben ergänzen.
 
-**Stand Board (21.12.2026):** Kurs-Board des Dozenten (Link nicht im öffentlichen Repo), unser Bereich heißt **„Retouren Business“**. Daneben liegen die Bereiche der anderen Gruppen: dort nichts anfassen. Unser Bereich ist noch eine **leere Vorlage** des Dozenten mit diesen Feldern (Beschriftung teils nur unscharf lesbar):
+**Stand Board (21.12.2026):** Kurs-Board des Dozenten (Link nicht im öffentlichen Repo), unser Bereich heißt **„Retouren Business“**. Daneben liegen die Bereiche der anderen Gruppen: dort nichts anfassen. Unser Bereich ist eine Vorlage des Dozenten mit diesen Feldern. Schritte 1 bis 6 sind seit dem 21.12.2026 als KI-Entwurf gefüllt (siehe „Eingetragen“ unten):
 
 | Schritt auf dem Board | Feld der Vorlage | Inhalt aus diesem Plan |
 |---|---|---|
@@ -18,8 +18,8 @@ Stand: 21.12.2026. Erstellt mit Claude (KI). Laut Skript (Folie 190) gehören au
 | 5 Ideen finden | Wolke (Brainstorming) | alle Ideen aus Frame 6 |
 | 6 | Idea Prioritization (Matrix 3 × 3) | Top 3 aus Frame 6 einsortieren |
 | 7 Prototypen entwickeln | großer weißer Rahmen | Screenshots und Link aus Frame 7 |
-| 8 Testen | vier Felder grün · rot · gelb · weiß (vermutlich Feedback-Raster: Gefällt · Kritik · Fragen · Ideen, Annahme) | Ergebnisse aus Frame 8 |
-| Reflektieren | Kreis „Reflektieren“, kein eigenes Feld gesehen | Frame 10 und 11 als neue Zettel daneben |
+| Testen | kein eigenes Feld (Kreis „Testen“) | Ergebnisse aus Frame 8 als neue Zettel neben dem Prototyp-Rahmen |
+| 8 Reflektieren | „Schnelle Retrospektive“: Weiter (grün, was hat uns vorangebracht?) · Stopp (rot, was hat uns zurückgehalten?) · Überlegen (gelb, wie könnten wir es anders machen?) · Handeln (weiß, was sollten wir als Nächstes tun?) | Frame 10; Prompts (Frame 11) als Zettel daneben |
 
 **Customer Problem Statement (Entwurf, Hypothese):**
 - **I am:** Dropshipper mit einem kleinen Shopify-Shop ohne eigenes Lager.
@@ -27,6 +27,18 @@ Stand: 21.12.2026. Erstellt mit Claude (KI). Laut Skript (Folie 190) gehören au
 - **But:** Der Rückversand nach China kostet mehr, als der Artikel wert ist.
 - **Because:** Ich habe kein Lager in Deutschland und keine Zeit, Pakete anzunehmen.
 - **Which makes me feel:** frustriert, weil ich das Geld erstatte und die Ware trotzdem weg ist.
+
+
+**Eingetragen am 21.12.2026 (per Chrome, alles KI-Entwurf und Hypothese):**
+- Grauer Hinweis-Zettel neben „1. Starten Sie hier!“: „KI-Entwurf (Claude), 21.12.: Empathy Map, Persona, Problem Statement, Ideen = Hypothesen bis zu echten Interviews“.
+- **Empathy Map:** Think and feel: „Retouren fressen meine Marge“, „Rückversand lohnt sich nie“. Hear: „Foren: Kunde soll Ware einfach behalten“, „Kunden: Ich will mein Geld zurück“. See: „Retourenanfragen im Postfach“, „große Shops mit Gratis-Retoure“. Say and do: „lässt Kunden billige Artikel behalten“, „erstattet und schreibt Ware ab“.
+- **Pain:** Erstattung zahlen, Ware weg · Rückversand nach China teurer als Artikel · keine Zeit für Retouren. **Gain:** Geld trotz Retoure · Ware geht direkt an neuen Käufer · läuft automatisch per App.
+- **Persona:** Zitat, Name, Background, Goals, Fears, Challenges, Hobbies, Demographics, Values aus Frame 4. Motivations: nebenbei Geld verdienen · Shop wachsen lassen · Apps, die sofort laufen. Frustrations: Erstattung zahlen und Ware weg · lange Lieferzeit aus China · kein Blick auf Retourenkosten. Favorite Brands: Shopify App Store · TikTok Ads · AliExpress.
+- **Problem Statement:** je der erste Zettel der fünf Spalten (Text oben).
+- **WKW-Zettel (Schritt 4):** „Wie können wir Dropshipper Dennis helfen, eine angemeldete Retoure direkt an einen neuen Käufer im selben Shop zu verkaufen, ohne dass Kunde A länger auf sein Geld wartet? (KI-Entwurf)“. Der Zettel ist zu klein, das Ende ist abgeschnitten: Zettel größer ziehen.
+- **Wolke (Schritt 5):** 5 Ideen: 1 Shopify-App „Retoure kaufen“ · 2 Retouren-Rechner · 3 Kunde A verkauft selbst weiter · 4 Retouren-Marktplatz für viele Shops · 5 Lokaler Retourenpool über Paketshops (verworfen).
+- **Idea Prioritization (Schritt 6):** 1 = Impact hoch, Aufwand mittel (Platz 1) · 2 = mittel/niedrig (Top 3) · 3 = mittel/mittel (Top 3) · 4 = mittel/hoch · 5 = niedrig/hoch (verworfen).
+- Noch leer: Prototyp-Rahmen (Schritt 7) und Retro (Schritt 8).
 
 ---
 
@@ -82,7 +94,7 @@ Alle fünf Varianten als Zettel, die Top 3 markiert (Bewertung ist eine Einschä
 ## Frame 8: Test
 - **Ablauf:** Der anderen Gruppe nur die Produktseite zeigen, nichts erklären.
 - **Messen:** Klicks auf „Retoure kaufen“ gegen „In den Warenkorb“, wörtliche Reaktionen.
-- **Ergebnis-Zettel (leer, nach dem Test füllen):** Was hat funktioniert? Was war unklar? Was ändern wir?
+- **Ergebnis-Zettel (nach dem Test als neue Zettel neben den Prototyp kleben):** Was hat funktioniert? Was war unklar? Was ändern wir?
 
 ## Frame 9: Geschäftsmodell in fünf Sätzen
 1. **Wer?** Kleine Shopify-Shops ohne Lager zahlen. Nutzer sind Kunden, die zurückgeben, und preisbewusste Käufer im selben Shop.
@@ -105,4 +117,5 @@ Sinngemäß, in der Reihenfolge der Nutzung am 21.12.2026 (Werkzeug: Claude, Ant
 1. „Hilf uns, unsere Retouren-Idee zu strukturieren. Wir wollen Shopify- und Dropshipping-Händlern die Retoure vereinfachen: Die Ware soll direkt vom ersten zum nächsten Kunden gehen, der sie mit Abschlag kauft. Wir verlieren uns in Folgeproblemen (Wartezeit, Erstattung) und sind im Zeitplan hinterher.“
 2. „Bau einen Klick-Prototyp mit den drei Bildschirmen.“
 3. „Überarbeite die Persona auf Shopify-Dropshipper, setze die Problemstellung neu auf und plane, was ins Miro-Board kommt.“
+   Danach: „Trag es per Chrome ins Miro-Board ein, bis zur Idea Prioritization.“
 4. Frühere Prompts zur Recherche (Konkurrenz, Retourenzahlen) und zur ersten Persona: siehe Chatverlauf.
