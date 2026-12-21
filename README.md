@@ -22,3 +22,6 @@ Gruppenprojekt im Modul Geschäftsmodelle (DHBW), Design-Thinking-Workshop am 21
 - Das Repo ist öffentlich. Interviewnotizen nur ohne Namen hochladen.
 - Teile der Unterlagen wurden mit KI (Claude) erstellt. Persona-Entwürfe sind Hypothesen, bis echte Interviews sie bestätigen.
 - Zahlen und Fakten stehen mit Quelle und Abrufdatum in den Dateien. Was nur als Suchtreffer gelesen wurde, ist markiert.
+
+## Präsentation
+- `04_Praesentation/Executive-Summary.md`: Text und Quellen der Executive-Summary-Folie
