@@ -11,6 +11,23 @@ Statt eine Retoure ins Lager zu schicken, bleibt sie kurz beim Kunden A und geht
 - **Kunde B** kauft im Shop des Händlers über einen zweiten Button neben „Kaufen“: „Retoure kaufen“ zum günstigeren Preis.
 - **Wichtigster Sparhebel:** Aus zwei Sendungen (A → Lager, Lager → B) wird eine (A → B). Dazu entfallen Prüfung, Umpacken und Einlagerung im Lager. Daraus zahlt der Händler den Rabatt.
 
+## Markt Deutschland: Wer ist schon da? (Recherche 21.12.2026)
+Alle Angaben nur als Suchtreffer gelesen, Firmenangaben sind Eigenwerbung.
+
+| Anbieter | Was er macht | Stärke in Deutschland |
+|---|---|---|
+| **toern** (Hamburg, gegr. 2023) | Startete genau mit Peer-to-Peer-Retouren [M1][M2]. **2025 Umbau** zur KI-Plattform, die Retourenprozesse automatisiert, nach Kundengesprächen und Marktanalyse [M3]. 1 Mio. € Seed, Fokus Shopify und DACH [M4] | Einziger deutscher Pionier, hat das Modell aber nicht mehr als Kern |
+| **It Goes Forward** (Rotterdam, gegr. 2023) | Peer-to-Peer-Weiterleitung für Mode-Shops, Abgleich laut eigener Website auch in Deutschland [M5] | Laut eigenen Unterlagen wenige, meist niederländische Kunden (z. B. Kuyichi, Oilily). Finanzierung nicht gefunden [M5] |
+| **Cahoot** (USA) | Peer-to-Peer Returns als Software [M6] | Kein Deutschland-Bezug gefunden |
+| **Amazon Retourenkauf** | Verkauft geprüfte Retouren mit Rabatt, aber über das eigene Lager [M7]. Laut einem Bericht über 20 Mio. Retouren und generalüberholte Artikel pro Jahr in Deutschland (Jahr unklar) [M8] | Beweist: Kunden kaufen bewusst Retouren mit Rabatt. Nur für Amazon selbst |
+
+**Einschätzung (keine Quelle, eigene Bewertung):**
+- Niemand dominiert den Markt. Es gibt zwei kleine Anbieter, und der einzige deutsche hat sich vom Modell entfernt.
+- **Warnsignal:** Warum hat toern umgebaut? Die Quellen sagen es nicht. Mögliche Gründe (Hypothesen): Kleine Shops haben zu wenige Bestellungen desselben Artikels für Treffer; Händler wollen die Ware vor dem Weiterverkauf selbst prüfen; Kunde A will nicht warten.
+- **Unsere Antwort darauf:** Der Button „Retoure kaufen“ erzeugt eigene Nachfrage, statt auf eine zufällige Neubestellung zu warten (Hypothese, im Test prüfen).
+- **Größtes Risiko:** Große Retourensoftware-Anbieter könnten die Funktion einfach ergänzen.
+- **Nächster Schritt:** toern freundlich fragen, woran das Peer-to-Peer-Modell gescheitert ist. Das ist die wertvollste Information, die man bekommen kann.
+
 ## Ehrlicher Befund
 - **Das Prinzip existiert schon:**
   - It Goes Forward (Rotterdam, seit 2023) für Mode-Shops: Kunde A behält den Artikel, bis eine neue Bestellung derselben Variante kommt, dann gibt es ein Etikett direkt zu B [1].
@@ -75,3 +92,13 @@ Die vorhandenen Anbieter verschicken weiter per Paket. Bei einem Artikel für 12
 4. Uni Bamberg, Retourenvernichtung 2019: https://www.uni-bamberg.de/presse/pm/artikel/retourenvernichtung-asdecker-2019/
 5. t-online zu Retouren 2018 (490 Mio. Artikel, rund 11 € je Artikel): https://www.t-online.de/digital/internet/id_85660274/online-handel-deutsche-schicken-knapp-500-millionen-artikel-zurueck.html und Öko-Test zu Kosten: https://www.oekotest.de/geld-versicherungen/500-Millionen-Artikel-wurden-2018-zurueckgeschickt-_600937_1.html (welche Quelle welchen Wert nennt, laut Suchtreffer nicht eindeutig, vor dem Pitch prüfen)
 6. Fortune, 04.11.2024, Returnless Refunds: https://fortune.com/2024/11/04/returnless-refunds-amazon-walmart-target-shein-temu-return-policies/
+
+**Quellen Markt Deutschland (Abruf 21.12.2026, nur Suchtreffer):**
+- M1. bevh, Pressemitteilung 07.11.2022: https://bevh.org/fileadmin/content/05_presse/Pressemitteilungen_2022/Toern.pdf
+- M2. FACHPACK zu toern: https://www.fachpack.de/en/fachpack-360/2024-2/article/toern-if-the-return-is-not-returned-but-sent-on-to-the-next-person
+- M3. deutsche-startups.de, Interview mit der Gründerin: https://www.deutsche-startups.de/2026/07/20/wir-versuchen-nicht-features-zu-entwickeln-die-wir-cool-finden/
+- M4. Hamburg Startups, Seed-Runde: https://www.hamburg-startups.net/toern-erhaelt-1-million-euro-in-seed-finanzierungsrunde/
+- M5. It Goes Forward, Website und Presse-Kit: https://itgoesforward.com/how-it-works und https://itgoesforward.com/press
+- M6. Cahoot: https://www.cahoot.ai/cahoot-peer-to-peer-returns/
+- M7. inside digital zu Amazon Retourenkauf: https://www.inside-digital.de/news/direkt-bei-amazon-retouren-mit-bis-zu-50-prozent-rabatt-kaufen/amp
+- M8. ifun.de zu Amazon: https://www.ifun.de/amazon-bietet-gebrauchtwaren-und-ruecklaeufer-zu-sonderpreisen-an-264193/
