@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Retoure kaufen Prototyp</title>
+<meta name="claude:search" content="Klickbarer Prototyp einer Shop-App, die eine angemeldete Retoure im selben Onlineshop als günstigere Option „Retoure kaufen“ anbietet und das Paket direkt vom ersten zum nächsten Kunden schickt. Drei Ansichten zum Durchklicken: Produktseite für Käufer, Retourenportal für den zurückschickenden Kunden und Händler-Dashboard mit Einstellungen und Testzähler. Ein Click-Dummy oder App-Mock-up für einen Design-Thinking-Test.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#070f26);--ink:light-dark(#0f1630,#e9edf8);--mute:light-dark(#566080,#9ea8c8);
+--line:light-dark(#dde2ee,#1f2c57);--panel:light-dark(#ffffff,#0d1838);--soft:light-dark(#f3f5fa,#111e44);
+--band:#0b1f4b;--acc:#e0115f;--acc2:light-dark(#fde7ef,#3a0d22);--ok:light-dark(#0a7a4a,#3fd193);--oksoft:light-dark(#e3f6ec,#0d2e22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.1;margin:0}
+button,select,input{font:inherit}
+.band{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--band);color:#fff;padding-top:24px;padding-bottom:0}
+header h1{font-size:clamp(28px,4.4vw,44px);font-weight:800}
+header p{margin:6px 0 18px;color:#c9d2ee;max-width:70ch}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:18px}
+.fs{background:#15295e;border-radius:12px;padding:10px 12px;font-size:14px;color:#c9d2ee;line-height:1.35}
+.fs b{display:block;color:#fff;font-size:15px}
+.fs.done{background:#173a6b}.fs.done b::after{content:" ✓";color:#7ee2b0}
+.fs.now{background:#fff;color:#0b1f4b}.fs.now b{color:var(--acc)}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav button{background:transparent;color:#c9d2ee;border:0;border-radius:12px 12px 0 0;padding:12px 18px;min-height:44px;cursor:pointer;font-weight:700}
+nav button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+nav button:focus-visible,.btn:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+main{padding-top:20px;padding-bottom:48px}
+.hint{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between;background:var(--soft);border-radius:14px;padding:12px 16px;margin-bottom:20px}
+.hint p{margin:0;flex:1 1 280px}
+.btn{border:0;border-radius:12px;min-height:48px;padding:12px 20px;font-weight:700;cursor:pointer;background:var(--ink);color:var(--bg)}
+.btn.acc{background:var(--acc);color:#fff}
+.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.small{min-height:44px;padding:8px 14px;font-size:15px}
+.mock{border:1px solid var(--line);border-radius:18px;background:var(--panel);overflow:hidden;box-shadow:0 10px 40px -20px rgb(11 31 75 / .35)}
+.shopbar{display:flex;align-items:center;gap:16px;padding:14px 20px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.shopbar .logo{font-family:"Red Hat Display";font-weight:800;font-size:20px;letter-spacing:-.01em}
+.shopbar span{color:var(--mute);font-size:15px}.shopbar .r{margin-left:auto}
+.pdp{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);padding:clamp(16px,3vw,32px)}
+.pic{background:linear-gradient(160deg,#0f2357,#1d3f8f);border-radius:16px;aspect-ratio:1/1;display:grid;place-items:center;overflow:hidden}
+.pic svg{width:86%;height:auto}
+.info h2{font-size:clamp(24px,3vw,32px)}
+.rating{color:var(--mute);font-size:15px;margin:6px 0 14px}
+.price{font-family:"Red Hat Display";font-size:30px;font-weight:800;margin:0}
+.ship{color:var(--mute);margin:2px 0 16px;font-size:15px}
+.info .btn{width:100%}
+.offer{margin-top:16px;border:2px solid var(--acc);border-radius:16px;padding:16px;background:var(--acc2)}
+.otop{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:14px;font-weight:700}
+.tag{color:var(--acc)}
+.offer .oprice{font-family:"Red Hat Display";font-size:28px;font-weight:800;margin:6px 0 4px}
+.oprice s{font-size:17px;color:var(--mute);font-weight:500;margin-left:6px}
+.offer p{margin:0 0 12px;font-size:15px}
+.sold{margin-top:16px;border-radius:14px;padding:14px 16px;background:var(--oksoft);color:var(--ok);font-weight:700}
+.usp{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:6px;color:var(--mute);font-size:15px}
+.usp li::before{content:"·";margin-right:8px;color:var(--ink)}
+.portal{padding:clamp(16px,3vw,32px);display:grid;gap:20px;max-width:760px}
+.order{display:flex;gap:16px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:12px}
+.order .thumb{width:72px;flex:none;border-radius:10px;background:linear-gradient(160deg,#0f2357,#1d3f8f);aspect-ratio:1/1;display:grid;place-items:center}
+.order .thumb svg{width:80%}
+.order p{margin:0}.order .m{color:var(--mute);font-size:14px}
+.order .pr{margin-left:auto;font-weight:700}
+label{display:block;font-weight:700;margin-bottom:6px}
+select{width:100%;min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);padding:0 12px;font-size:16px}
+.radios{display:grid;gap:8px}
+.radios label{display:flex;gap:10px;align-items:center;font-weight:500;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;min-height:48px;cursor:pointer;margin:0}
+.radios input{width:20px;height:20px;accent-color:var(--acc)}
+.card{border-radius:16px;padding:18px;background:var(--soft)}
+.card h3{font-size:22px;margin-bottom:6px}
+.card p{margin:0 0 10px}
+.card.good{background:var(--oksoft)}.card.good h3{color:var(--ok)}
+.labelbox{border:2px dashed var(--line);border-radius:12px;padding:12px 14px;margin:10px 0 14px;background:var(--panel);display:grid;gap:2px;font-size:15px}
+.labelbox b{font-family:"Red Hat Display";font-size:20px;letter-spacing:.04em}
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.tl li{position:relative;padding:0 0 14px 30px;color:var(--mute)}
+.tl li::before{content:"";position:absolute;left:4px;top:5px;width:12px;height:12px;border-radius:50%;border:2px solid var(--line);background:var(--panel)}
+.tl li::after{content:"";position:absolute;left:10px;top:21px;bottom:0;width:2px;background:var(--line)}
+.tl li:last-child::after{display:none}
+.tl li.on{color:var(--ink);font-weight:700}.tl li.on::before{background:var(--ok);border-color:var(--ok)}
+.tl li.cur::before{background:var(--acc);border-color:var(--acc)}
+.dash{padding:clamp(16px,3vw,32px);display:grid;gap:24px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.kpi{background:var(--soft);border-radius:14px;padding:14px 16px}
+.kpi span{display:block;color:var(--mute);font-size:14px}
+.kpi b{font-family:"Red Hat Display";font-size:clamp(24px,3vw,34px);font-weight:800}
+.kpi.hi{background:var(--band);color:#fff}.kpi.hi span{color:#c9d2ee}
+.two{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:start}
+.dash h3{font-size:20px;margin-bottom:12px}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:9.5em minmax(0,1fr) 2.5em;gap:10px;align-items:center;font-size:15px}
+.bar i{display:block;height:14px;border-radius:7px;background:var(--line)}
+.bar i.a{background:var(--acc)}
+.bar em{font-style:normal;font-weight:700;text-align:right}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:500;font-size:14px}
+.st{font-weight:700}.st.live{color:var(--acc)}.st.ok{color:var(--ok)}
+.set{display:grid;gap:16px;background:var(--soft);border-radius:16px;padding:18px}
+.set .row{display:flex;justify-content:space-between;gap:8px;font-weight:700}
+input[type=range]{width:100%;accent-color:var(--acc);height:44px}
+.checks{display:grid;gap:6px}
+.checks label{display:flex;gap:10px;align-items:center;font-weight:500;margin:0;min-height:40px}
+.checks input{width:20px;height:20px;accent-color:var(--acc)}
+.note{color:var(--mute);font-size:14px;margin:0}
+.test{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between;border:1.5px solid var(--line);border-radius:16px;padding:14px 18px}
+.test b{font-family:"Red Hat Display";font-size:22px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s;max-width:calc(100% - 32px)}
+.toast.show{opacity:1}
+.modal{position:fixed;inset:0;background:rgb(7 15 38 / .55);display:none;place-items:center;padding:16px;z-index:5}
+.modal.open{display:grid}
+.modal .box{background:var(--panel);color:var(--ink);border-radius:18px;padding:24px;max-width:440px;width:100%;display:grid;gap:12px}
+.modal h3{font-size:24px}.modal p{margin:0}
+[hidden]{display:none!important}
+@media(max-width:820px){.pdp,.two{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <h1>Retoure kaufen</h1>
+  <p>Klick-Prototyp: Eine angemeldete Retoure wird im selben Shop günstiger angeboten und geht direkt von Kunde A zu Kunde B, ohne Lager. Shop, Produkt und alle Zahlen sind Beispieldaten.</p>
+  <div class="flow" id="flow"></div>
+  <nav role="tablist" aria-label="Ansicht">
+   <button role="tab" id="t-shop" data-v="shop">Kunde B: Shop</button>
+   <button role="tab" id="t-retoure" data-v="retoure">Kunde A: Retoure</button>
+   <button role="tab" id="t-haendler" data-v="haendler">Händler: Dashboard</button>
+  </nav>
+ </div>
+</header>
+<main class="band">
+ <div class="wrap">
+  <div class="hint" id="hint"></div>
+  <section id="v-shop" class="mock"></section>
+  <section id="v-retoure" class="mock"></section>
+  <section id="v-haendler" class="mock"></section>
+ </div>
+</main>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-h">
+ <div class="box">
+  <h3 id="m-h">Bestellung bestätigt</h3>
+  <p id="m-p"></p>
+  <button class="btn" id="m-ok">Alles klar</button>
+ </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const PRICE=39.9, FEE=2, BASE={ang:41,weiter:17,zurueck:9,behalten:11,offen:4,umsatz:512.3};
+const S0={step:0,disc:8,wait:7,excl:{kos:true,unt:true,leb:true},why:"gefaellt",cond:"neu",cart:0,ret:0,view:"shop"};
+const $=id=>document.getElementById(id);
+const eur=n=>n.toFixed(2).replace(".",",")+" €";
+const hot=window.claude?.hot;
+let s;
+
+const lamp=`<svg viewBox="0 0 200 200" aria-hidden="true">
+ <defs><radialGradient id="dg" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#bfe0ff"/><stop offset="1" stop-color="#3a64c8"/></radialGradient></defs>
+ <g fill="#fff">${[[30,30,1.6],[160,40,2],[175,95,1.4],[22,110,1.8],[60,15,1.2],[140,15,1.5],[110,30,1.1]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" opacity=".85"/>`).join("")}</g>
+ <ellipse cx="100" cy="176" rx="64" ry="9" fill="#06122e" opacity=".55"/>
+ <path d="M44 150 h112 a8 8 0 0 1 8 8 v8 a6 6 0 0 1 -6 6 h-116 a6 6 0 0 1 -6 -6 v-8 a8 8 0 0 1 8 -8z" fill="#1b1f2e"/>
+ <path d="M44 150 h112 a8 8 0 0 1 8 8 v2 h-128 v-2 a8 8 0 0 1 8 -8z" fill="#3a4157"/>
+ <circle cx="146" cy="164" r="3" fill="#7ee2b0"/>
+ <path d="M50 150 a50 50 0 0 1 100 0z" fill="url(#dg)"/>
+ <path d="M50 150 a50 50 0 0 1 100 0z" fill="none" stroke="#e6f2ff" stroke-width="1.5" opacity=".6"/>
+ <g fill="#fff">${[[80,118],[100,108],[118,124],[90,135],[112,140],[128,110],[72,138],[100,128]].map(([x,y])=>`<path d="M${x} ${y-4}l1.2 2.8 2.8 1.2-2.8 1.2-1.2 2.8-1.2-2.8-2.8-1.2 2.8-1.2z"/>`).join("")}</g>
+ <path d="M68 116 a40 40 0 0 1 26 -22" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".35"/>
+</svg>`;
+
+const steps=[
+ ["Retoure angemeldet","Kunde A gibt zurück, behält das Paket kurz"],
+ ["Retoure gekauft","Kunde B klickt „Retoure kaufen“"],
+ ["Paket abgegeben","A schickt direkt an B, Geld zurück"],
+ ["Ergebnis","Händler sieht den geretteten Verkauf"]];
+
+const hints=[
+ ["Schritt 1: Kunde A will den Projektor zurückgeben. Wechsle zu Kunde A und melde die Retoure an.","retoure","Zu Kunde A"],
+ ["Schritt 2: Im Shop steht der Artikel jetzt zusätzlich als Retoure. Wechsle zu Kunde B und klicke „Retoure kaufen“.","shop","Zu Kunde B"],
+ ["Schritt 3: Kunde A hat ein Versandlabel direkt an Kunde B bekommen. Wechsle zu Kunde A und gib das Paket ab.","retoure","Zu Kunde A"],
+ ["Fertig: Ein Paket statt zwei, kein Lager. Schau ins Händler-Dashboard oder starte neu.","haendler","Zum Dashboard"]];
+
+function offerPrice(){return PRICE-s.disc}
+
+function vShop(){
+ const offer=s.step===1?`<div class="offer">
+   <div class="otop"><span class="tag">Retoure · 1 Stück verfügbar</span><span>noch ${s.wait} Tage</span></div>
+   <p class="oprice">${eur(offerPrice())}<s>${eur(PRICE)}</s></p>
+   <p>Ungenutzt zurückgegeben. Kommt direkt von einem anderen Kunden zu dir, Lieferung in 1–3 Tagen. Gleiche Garantie und 14 Tage Rückgaberecht wie bei Neuware.</p>
+   <button class="btn acc" id="b-ret">Retoure kaufen</button></div>`:"";
+ const sold=s.step>=2?`<div class="sold">Du hast die Retoure für ${eur(offerPrice())} gekauft. Sie ist unterwegs zu dir.</div>`:"";
+ return `<div class="shopbar"><span class="logo">Sternwerk</span><span>Lampen</span><span>Deko</span><span>Geschenke</span><span class="r">Warenkorb</span></div>
+ <div class="pdp">
+  <div class="pic">${lamp}</div>
+  <div class="info">
+   <h2>Sternenhimmel-Projektor „Orbit“</h2>
+   <p class="rating">4,6 von 5 Sternen · 212 Bewertungen</p>
+   <p class="price">${eur(PRICE)}</p>
+   <p class="ship">Neuware · Lieferung in 8–14 Tagen</p>
+   <button class="btn" id="b-cart">In den Warenkorb</button>
+   ${offer}${sold}
+   <ul class="usp"><li>8 Farbmodi, Timer, Fernbedienung</li><li>USB-C, 12 × 12 cm</li><li>Kostenlose Rücksendung innerhalb von 30 Tagen</li></ul>
+  </div>
+ </div>`;
+}
+
+function tl(){
+ const items=["Retoure angemeldet","Neuer Käufer gefunden","Paket an Käufer abgegeben","Geld erstattet"];
+ const done=[s.step>=1,s.step>=2,s.step>=3,s.step>=3];
+ return `<ol class="tl">${items.map((t,i)=>`<li class="${done[i]?"on":""} ${!done[i]&&(i===0||done[i-1])?"cur":""}">${t}</li>`).join("")}</ol>`;
+}
+
+function vRet(){
+ const order=`<div class="order"><div class="thumb">${lamp}</div><div><p><b>Sternenhimmel-Projektor „Orbit“</b></p><p class="m">Bestellung 1042 · geliefert am 12.12.2026</p></div><p class="pr">${eur(PRICE)}</p></div>`;
+ let body;
+ if(s.step===0) body=`<div><label for="why">Warum gibst du den Artikel zurück?</label>
+   <select id="why"><option value="gefaellt">Gefällt mir nicht</option><option value="erwartet">Anders als erwartet</option><option value="doppelt">Doppelt bestellt</option><option value="defekt">Defekt</option></select></div>
+  <div><label id="cond-l">Zustand</label><div class="radios" role="radiogroup" aria-labelledby="cond-l">
+   <label><input type="radio" name="cond" id="c-neu" value="neu"> Ungeöffnet, Originalverpackung</label>
+   <label><input type="radio" name="cond" id="c-aus" value="aus"> Ausgepackt, unbenutzt</label>
+   <label><input type="radio" name="cond" id="c-ben" value="ben"> Benutzt</label></div></div>
+  <button class="btn acc" id="b-anm">Retoure anmelden</button>`;
+ else if(s.step===1) body=`<div class="card"><h3>Retoure angemeldet</h3>
+   <p>Bitte behalte den Artikel noch kurz. Wir bieten ihn bis zu ${s.wait} Tage einem anderen Kunden an. Findet sich niemand, bekommst du ein normales Rücksendelabel.</p>
+   <p><b>Dein Geld bekommst du in jedem Fall in voller Höhe: ${eur(PRICE)}.</b></p></div>${tl()}`;
+ else if(s.step===2) body=`<div class="card"><h3>Dein Artikel hat einen neuen Käufer</h3>
+   <p>Statt ins Lager geht dein Paket direkt zum nächsten Kunden. Die Adresse siehst du nicht, sie steht nur auf dem Label.</p>
+   <div class="labelbox"><span>Versandlabel, Abgabe-Code für den Paketshop</span><b>7K2-Q9M</b><span>Bitte innerhalb von 3 Tagen abgeben</span></div>
+   <p>Sobald der Paketshop dein Paket scannt, erstatten wir dir ${eur(PRICE)}.</p>
+   <button class="btn acc" id="b-scan">Paket abgegeben (Scan simulieren)</button></div>${tl()}`;
+ else body=`<div class="card good"><h3>${eur(PRICE)} erstattet</h3>
+   <p>Dein Paket ist auf dem Weg zum neuen Käufer. Danke: Diese Rücksendung hat sich einen Weg ins Lager gespart.</p></div>${tl()}`;
+ return `<div class="shopbar"><span class="logo">Sternwerk</span><span>Meine Bestellungen</span><span class="r">Rücksendung</span></div>
+  <div class="portal">${order}${body}</div>`;
+}
+
+function vDash(){
+ const live=s.step>=1, sold=s.step>=2;
+ const ang=BASE.ang+(live?1:0), weiter=BASE.weiter+(sold?1:0);
+ const umsatz=BASE.umsatz+(sold?offerPrice():0);
+ const offen=BASE.offen+(s.step===1?1:0);
+ const parts=[["Direkt weitergegeben",weiter,1],["Behalten lassen",BASE.behalten,0],["Normal zurück",BASE.zurueck,0],["Noch im Angebot",offen,0]];
+ const max=Math.max(...parts.map(p=>p[1]));
+ const rows=[
+  ["Sternenhimmel-Projektor „Orbit“",eur(offerPrice()),s.step===0?"–":s.step===1?`im Angebot, noch ${s.wait} Tage`:s.step===2?"verkauft, Label an Kunde A":"unterwegs zu Kunde B",s.step===1?"live":s.step>=2?"ok":""],
+  ["Mini-Massagepistole",eur(27.9),"im Angebot, noch 4 Tage","live"],
+  ["LED-Spiegel rund",eur(24.5),"im Angebot, noch 6 Tage","live"],
+  ["Haarglätter kabellos",eur(31),"im Angebot, noch 2 Tage","live"],
+  ["Handyhalterung Auto",eur(9.9),"behalten lassen (unter Grenze)",""]];
+ return `<div class="shopbar"><span class="logo">Retoure kaufen</span><span>App im Shop „Sternwerk“</span><span class="r">Dezember 2026</span></div>
+ <div class="dash">
+  <div class="kpis">
+   <div class="kpi hi"><span>Umsatz aus Retouren</span><b>${eur(umsatz)}</b></div>
+   <div class="kpi"><span>Direkt weitergegeben</span><b>${weiter} von ${ang}</b></div>
+   <div class="kpi"><span>Pakete ins Lager gespart</span><b>${weiter}</b></div>
+   <div class="kpi"><span>Unsere Gebühr (2 € je Weitergabe)</span><b>${eur(weiter*FEE)}</b></div>
+  </div>
+  <div class="two">
+   <div>
+    <h3>Was mit den ${ang} Retouren im Dezember passiert ist</h3>
+    <div class="bars">${parts.map(([l,n,a])=>`<div class="bar"><span>${l}</span><i class="${a?"a":""}" style="width:${Math.max(4,n/max*100)}%"></i><em>${n}</em></div>`).join("")}</div>
+    <h3 style="margin-top:24px">Retouren im Angebot</h3>
+    <div class="scroll"><table><thead><tr><th>Artikel</th><th>Preis</th><th>Status</th></tr></thead>
+     <tbody>${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td class="st ${r[3]}">${r[2]}</td></tr>`).join("")}</tbody></table></div>
+   </div>
+   <div class="set">
+    <h3 style="margin:0">Einstellungen</h3>
+    <div><div class="row"><label for="disc" style="margin:0">Rabatt auf Retouren</label><span id="disc-v">${eur(s.disc)}</span></div>
+     <input type="range" id="disc" min="0" max="20" step="1" value="${s.disc}">
+     <p class="note">Tipp: etwa so hoch wie deine Kosten für eine normale Retoure.</p></div>
+    <div><label for="wait">Wie lange anbieten?</label>
+     <select id="wait">${[3,5,7,14].map(d=>`<option value="${d}" ${d===s.wait?"selected":""}>${d} Tage, dann normale Retoure</option>`).join("")}</select></div>
+    <div><label>Nie als Retoure anbieten</label><div class="checks">
+     ${[["kos","Kosmetik und Pflege"],["unt","Unterwäsche und Bademode"],["leb","Lebensmittel"]].map(([k,t])=>`<label><input type="checkbox" id="x-${k}" data-k="${k}" ${s.excl[k]?"checked":""}> ${t}</label>`).join("")}
+    </div></div>
+   </div>
+  </div>
+  <div class="test">
+   <div><p class="note">Testzähler für den Fake-Door-Test mit der anderen Gruppe</p>
+    <span>In den Warenkorb: <b>${s.cart}</b></span> · <span>Retoure kaufen: <b>${s.ret}</b></span></div>
+   <button class="btn line small" id="b-reset">Ablauf neu starten</button>
+  </div>
+  <p class="note">Alle Zahlen außer dem aktuellen Ablauf sind Beispieldaten.</p>
+ </div>`;
+}
+
+function toast(t){const e=$("toast");e.textContent=t;e.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("show"),2200)}
+
+function render(){
+ $("flow").innerHTML=steps.map((st,i)=>`<div class="fs ${s.step>i||s.step===3&&i===3?"done":s.step===i?"now":""}"><b>${st[0]}</b>${st[1]}</div>`).join("");
+ for(const v of ["shop","retoure","haendler"]){$("v-"+v).hidden=s.view!==v;$("t-"+v).setAttribute("aria-selected",s.view===v)}
+ const h=hints[s.step];
+ $("hint").innerHTML=`<p></p>${s.view!==h[1]?`<button class="btn small" id="b-hint">${h[2]}</button>`:""}`;
+ $("hint").querySelector("p").textContent=h[0];
+ $("v-shop").innerHTML=vShop();$("v-retoure").innerHTML=vRet();$("v-haendler").innerHTML=vDash();
+ if(s.step===0){$("why").value=s.why;const c=document.querySelector(`input[name=cond][value=${s.cond}]`);if(c)c.checked=true}
+}
+
+function save(){hot?.snapshot?.(()=>s)}
+function go(v){s.view=v;if(location.hash!=="#"+v)location.hash=v;render();save();window.scrollTo({top:0})}
+
+document.addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.v)return go(b.dataset.v);
+ switch(b.id){
+  case "b-hint":return go(hints[s.step][1]);
+  case "b-cart":s.cart++;toast("Klick gezählt: In den Warenkorb");break;
+  case "b-anm":s.step=1;toast("Retoure angemeldet");break;
+  case "b-ret":s.ret++;s.step=2;$("m-p").textContent=`Du bekommst den Projektor als Retoure für ${eur(offerPrice())}. Er kommt direkt von einem anderen Kunden und ist in 1–3 Tagen bei dir.`;$("modal").classList.add("open");$("m-ok").focus();break;
+  case "m-ok":$("modal").classList.remove("open");break;
+  case "b-scan":s.step=3;toast(`${eur(PRICE)} an Kunde A erstattet`);break;
+  case "b-reset":{const c=s.cart,r=s.ret;s=structuredClone(S0);s.cart=c;s.ret=r;s.view="retoure";location.hash="retoure";toast("Neu gestartet, Testzähler bleiben");break}
+  default:return;
+ }
+ render();save();
+});
+document.addEventListener("input",e=>{
+ const t=e.target;
+ if(t.id==="disc"){s.disc=+t.value;$("disc-v").textContent=eur(s.disc);save();return}
+ if(t.id==="wait"){s.wait=+t.value}
+ else if(t.dataset.k){s.excl[t.dataset.k]=t.checked}
+ else if(t.id==="why"){s.why=t.value}
+ else if(t.name==="cond"){s.cond=t.value}
+ else return;
+ save();
+});
+document.addEventListener("change",e=>{if(e.target.id==="disc")render()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("modal").classList.remove("open")});
+addEventListener("hashchange",()=>{const v=location.hash.slice(1);if(["shop","retoure","haendler"].includes(v)&&v!==s.view){s.view=v;render();save()}});
+
+function start(d){
+ s=Object.assign(structuredClone(S0),d&&typeof d.step==="number"?d:{});
+ const v=location.hash.slice(1);
+ if(["shop","retoure","haendler"].includes(v))s.view=v;
+ else if(!(d&&d.view))s.view="retoure";
+ render();
+}
+hot?.ready?hot.ready(start):start(hot?.data??{});
+}
+</script>
+</body>
+</html>
