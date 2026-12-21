@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Retoure kaufen Prototyp</title>
-<meta name="claude:search" content="Klickbarer Prototyp einer Shop-App, die eine angemeldete Retoure im selben Onlineshop als günstigere Option „Retoure kaufen“ anbietet und das Paket direkt vom ersten zum nächsten Kunden schickt. Drei Ansichten zum Durchklicken: Produktseite für Käufer, Rücksendung für den zurückschickenden Kunden und Händler-Übersicht mit Einstellungen und Testzähler. Dunkles, modernes App-Design wie ein Click-Dummy für einen Design-Thinking-Test.">
+<meta name="claude:search" content="Klickbarer Prototyp einer Shop-App, die eine angemeldete Retoure im selben Onlineshop als günstigere Option „Retoure kaufen“ anbietet und das Paket direkt vom ersten zum nächsten Kunden schickt. Drei Ansichten zum Durchklicken: Produktseite für Käufer mit Glocke für Retouren-Benachrichtigung, Rücksendung mit Wahl zwischen Weitergeben und normal Zurücksenden, und Händler-Übersicht mit Einstellungen und Testzählern. Dunkles, modernes App-Design wie ein Click-Dummy für einen Design-Thinking-Test.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
@@ -118,6 +118,19 @@ input[type=range]{width:100%;height:44px;accent-color:var(--ja);margin:0}
 .sheet{position:fixed;inset:0;background:#000a;display:none;align-items:end;justify-content:center;padding:16px;z-index:8}
 .sheet.open{display:flex}
 .sheet .box{background:var(--panel);border-radius:var(--rp);padding:22px;max-width:440px;width:100%;display:grid;gap:14px}
+.bell{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:22px;background:var(--panel);width:100%}
+.bell .txt{flex:1}.bell b{display:block;font-weight:500}.bell small{display:block;color:var(--sub);font-size:14px}
+.bell[aria-pressed=true] .ib{background:var(--ja);color:var(--bg)}
+.bell .tg{font-size:14px;font-weight:600;color:var(--sub);flex:none}
+.bell[aria-pressed=true] .tg{color:var(--ja)}
+.push{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:22px;background:#2A2A32;box-shadow:0 12px 30px -12px #000}
+.push .app{width:40px;height:40px;border-radius:12px;background:var(--ja);color:var(--bg);display:grid;place-items:center;flex:none}
+.push .app svg{width:20px;height:20px}
+.push b{display:block;font-weight:600;font-size:15px}.push small{display:block;color:var(--sub);font-size:14px}
+.counts{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:14px;width:100%}
+.counts strong{display:block;font-size:30px;font-weight:600;letter-spacing:-.04em;line-height:1}
+.counts small{color:var(--sub);font-size:14px}
+.test .acts{display:flex;gap:8px;flex-wrap:wrap}
 [hidden]{display:none!important}
 @media(max-width:860px){.dash{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.seg button{padding:0 8px;font-size:14px}.head{font-size:29px}.top .wm{width:100%}}
@@ -153,11 +166,12 @@ input[type=range]{width:100%;height:44px;accent-color:var(--ja);margin:0}
 
 <script>
 {
-const PRICE=39.9,FEE=2,BASE={ang:41,weiter:17,zurueck:9,behalten:11,offen:4,umsatz:512.3};
-const S0={step:0,disc:8,wait:7,excl:{kos:true,unt:true,leb:true},why:"gefaellt",cond:"neu",pick:"ret",cart:0,ret:0,view:"retoure"};
+const PRICE=39.9,FEE=2,BASE={ang:41,weiter:17,zurueck:9,behalten:11,offen:4,umsatz:512.3,watchO:3,watchAll:37};
+const S0={step:0,disc:8,wait:5,bonus:3,excl:{kos:true,unt:true,leb:true},why:"gefaellt",cond:"neu",path:"weiter",pick:"ret",bell:false,cart:0,ret:0,cBell:0,cWeiter:0,cNormal:0,view:"shop"};
 const VIEWS=["shop","retoure","haendler"];
 const $=id=>document.getElementById(id);
 const eur=n=>n.toFixed(2).replace(".",",")+" €";
+const eur0=n=>Number.isInteger(n)?n+" €":eur(n);
 const hot=window.claude?.hot;
 let s;
 
@@ -173,29 +187,38 @@ const lamp=`<svg viewBox="0 0 200 150" aria-hidden="true">
 </svg>`;
 const bag=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>`;
 const back=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>`;
+const bellI=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 21a2 2 0 0 0 4 0"/></svg>`;
 
-const NEXT=[
- ["Kunde A will den Projektor zurückgeben.","retoure","Zu Kunde A"],
- ["Die Retoure steht jetzt im Shop.","shop","Zu Kunde B"],
- ["Kunde A hat ein Label direkt an Kunde B.","retoure","Zu Kunde A"],
- ["Ein Paket statt zwei, kein Lager.","haendler","Zur Händler-Übersicht"]];
+const NEXT={
+ 0:["Kunde B aktiviert die Glocke, dann meldet Kunde A die Retoure an.","retoure","Zu Kunde A"],
+ 1:["Die Retoure steht jetzt im Shop.","shop","Zu Kunde B"],
+ 2:["Kunde A hat ein Label direkt an Kunde B.","retoure","Zu Kunde A"],
+ 3:["Ein Paket statt zwei, kein Lager.","haendler","Zur Händler-Übersicht"],
+ 5:["Kunde A schickt normal zurück, der Artikel geht ins Lager.","haendler","Zur Händler-Übersicht"]};
 
 const offer=()=>PRICE-s.disc;
+const watchO=()=>BASE.watchO+(s.bell?1:0);
+
+function bellRow(){
+ return `<button class="bell" id="b-bell" aria-pressed="${s.bell}"><span class="ib">${bellI}</span><span class="txt"><b>${s.bell?"Wir sagen dir Bescheid":"Günstiger als Retoure?"}</b><small>${s.bell?"sobald der Projektor als Retoure da ist":"Benachrichtige mich, wenn es ihn als Retoure gibt"}</small></span><span class="tg">${s.bell?"An":"Aus"}</span></button>`;
+}
 
 function vShop(){
  const avail=s.step===1;
  if(!avail&&s.pick==="ret")s.pick="neu";
+ const push=avail&&s.bell?`<div class="push" role="status"><span class="app">${bellI}</span><span><b>Sternwerk · jetzt</b><small>Der Projektor ist als Retoure da: ${eur(offer())} statt ${eur(PRICE)}</small></span></div>`:"";
  let body;
- if(s.step>=2) body=`<div class="tiles"><div class="tile acc wide2 huge"><span>Gekauft als Retoure</span><strong>${eur(offer())}</strong></div>
+ if(s.step>=2&&s.step<5) body=`<div class="tiles"><div class="tile acc wide2 huge"><span>Gekauft als Retoure</span><strong>${eur(offer())}</strong></div>
    <div class="tile"><span>Gespart</span><strong>${eur(s.disc)}</strong></div><div class="tile"><span>Bei dir in</span><strong>1–3 Tagen</strong></div></div>
    <p class="fine">Gleiche Garantie und 14 Tage Rückgaberecht wie bei Neuware.</p>`;
  else body=`<div class="opts" role="radiogroup" aria-label="Variante">
-   <button class="opt" role="radio" id="o-neu" data-pick="neu" aria-checked="${s.pick==="neu"}"><span class="dot"></span><span class="txt"><b>Neu</b><small>Lieferung in 8–14 Tagen</small></span><span class="pr"><strong>${eur(PRICE)}</strong></span></button>
-   ${avail?`<button class="opt ret" role="radio" id="o-ret" data-pick="ret" aria-checked="${s.pick==="ret"}"><span class="tag">noch ${s.wait} Tage</span><span class="dot"></span><span class="txt"><b>Retoure</b><small>Ungenutzt, kommt direkt von einem anderen Kunden · 1–3 Tage</small></span><span class="pr"><strong>${eur(offer())}</strong><s>${eur(PRICE)}</s></span></button>`:""}
+   <button class="opt" role="radio" data-pick="neu" aria-checked="${s.pick==="neu"}"><span class="dot"></span><span class="txt"><b>Neu</b><small>Lieferung in 8–14 Tagen</small></span><span class="pr"><strong>${eur(PRICE)}</strong></span></button>
+   ${avail?`<button class="opt ret" role="radio" data-pick="ret" aria-checked="${s.pick==="ret"}"><span class="tag">noch ${s.wait} Tage</span><span class="dot"></span><span class="txt"><b>Retoure</b><small>Ungenutzt, kommt direkt von einem anderen Kunden · 1–3 Tage</small></span><span class="pr"><strong>${eur(offer())}</strong><s>${eur(PRICE)}</s></span></button>`:""}
   </div>
+  ${avail?"":bellRow()}
   <button class="cta ${s.pick==="ret"?"acc":""}" id="b-buy">${s.pick==="ret"?"Retoure kaufen":"In den Warenkorb"}</button>
   <p class="fine">Kostenlose Rücksendung innerhalb von 30 Tagen</p>`;
- return `<div class="screen">
+ return `<div class="screen">${push}
   <div class="bar"><span class="ib">${back}</span><span class="wm" style="margin:0 auto">Sternwerk</span><span class="ib">${bag}</span></div>
   <div class="hero">${avail?`<span class="marke">Auch als Retoure</span>`:""}${lamp}</div>
   <div><h1 class="head">Sternenhimmel-Projektor Orbit</h1><div class="meta" style="margin-top:6px"><span>8 Farbmodi · Timer · USB-C</span><span>4,6 ★ (212)</span></div></div>
@@ -212,34 +235,44 @@ function vRet(){
  const order=`<div class="panel rows"><div class="row"><span class="thumb">${lamp}</span><span class="txt"><b>Sternenhimmel-Projektor Orbit</b><small>Bestellung 1042 · geliefert 12.12.</small></span><b>${eur(PRICE)}</b></div></div>`;
  const why=[["gefaellt","Gefällt nicht"],["erwartet","Anders erwartet"],["doppelt","Doppelt bestellt"],["defekt","Defekt"]];
  const cond=[["neu","Originalverpackt"],["aus","Ausgepackt"],["ben","Benutzt"]];
+ const bonus=s.bonus?` + ${eur0(s.bonus)} Gutschein`:"";
  let body;
  if(s.step===0) body=`<h1 class="head">Rücksendung</h1>${order}
   <div><p class="lab">Grund</p><div class="chips">${why.map(([k,t])=>`<button class="chip" data-why="${k}" aria-pressed="${s.why===k}">${t}</button>`).join("")}</div></div>
   <div><p class="lab">Zustand</p><div class="chips">${cond.map(([k,t])=>`<button class="chip" data-cond="${k}" aria-pressed="${s.cond===k}">${t}</button>`).join("")}</div></div>
-  <button class="cta" id="b-anm">Retoure anmelden</button>`;
- else if(s.step===1) body=`<h1 class="head">Behalte das Paket noch kurz</h1>
-  <p class="lead">Wir bieten den Artikel anderen Kunden an. Findet sich niemand, bekommst du ein normales Rücksendelabel.</p>
-  <div class="tiles"><div class="tile acc"><span>Angebot läuft noch</span><strong>${s.wait} Tage</strong></div><div class="tile"><span>Du bekommst in jedem Fall</span><strong>${eur(PRICE)}</strong></div></div>${tl()}`;
+  <div><p class="lab">Wie soll der Artikel zurück?</p><div class="opts" role="radiogroup" aria-label="Rückweg">
+   <button class="opt ret" role="radio" data-path="weiter" aria-checked="${s.path==="weiter"}">${watchO()?`<span class="tag">${watchO()} warten schon</span>`:""}<span class="dot"></span><span class="txt"><b>Weitergeben${bonus}</b><small>Geld schon beim Abgeben im Paketshop. Du behältst das Paket höchstens ${s.wait} Tage.</small></span></button>
+   <button class="opt" role="radio" data-path="normal" aria-checked="${s.path==="normal"}"><span class="dot"></span><span class="txt"><b>Normal zurücksenden</b><small>Geld, sobald das Lager die Ware hat</small></span></button>
+  </div></div>
+  <button class="cta ${s.path==="weiter"?"acc":""}" id="b-anm">Retoure anmelden</button>`;
+ else if(s.step===1) body=`<h1 class="head">${s.bell?"Ein Käufer ist schon informiert":"Behalte das Paket noch kurz"}</h1>
+  <p class="lead">${s.bell?"Jemand hat per Glocke auf diesen Artikel gewartet. Meist geht es jetzt schnell.":"Wir bieten den Artikel anderen Kunden an. Findet sich niemand, bekommst du ein normales Rücksendelabel."}</p>
+  <div class="tiles"><div class="tile acc"><span>Höchstens noch</span><strong>${s.wait} Tage</strong></div><div class="tile"><span>Du bekommst</span><strong>${eur(PRICE)}</strong>${s.bonus?`<span>+ ${eur0(s.bonus)} Gutschein</span>`:""}</div></div>
+  <button class="pill" id="b-normal" style="justify-self:center">Doch normal zurücksenden</button>${tl()}`;
  else if(s.step===2) body=`<h1 class="head">Dein Artikel hat einen neuen Käufer</h1>
   <p class="lead">Statt ins Lager geht das Paket direkt weiter. Die Adresse steht nur auf dem Label.</p>
   <div class="tile wide2" style="min-height:0"><span>Abgabe-Code für den Paketshop</span><span class="code" style="color:#fff">7K2-Q9M</span><span>Bitte in den nächsten 3 Tagen abgeben</span></div>
   <button class="cta acc" id="b-scan">Paket abgegeben</button>
   <p class="fine">Prototyp: Der Klick steht für den Scan im Paketshop.</p>${tl()}`;
- else body=`<div class="tiles"><div class="tile acc wide2 huge"><span>Erstattet</span><strong>${eur(PRICE)}</strong></div></div>
+ else if(s.step===3) body=`<div class="tiles"><div class="tile acc wide2 huge"><span>Erstattet${s.bonus?` · dazu ${eur0(s.bonus)} Gutschein`:""}</span><strong>${eur(PRICE)}</strong></div></div>
   <h1 class="head">Danke, das war eine Fahrt ins Lager weniger</h1>${tl()}`;
+ else body=`<h1 class="head">Rücksendung angemeldet</h1>
+  <div class="tile wide2" style="min-height:0"><span>Abgabe-Code für den Paketshop</span><span class="code" style="color:#fff">4HT-2LX</span><span>Das Paket geht an das Lager von Sternwerk</span></div>
+  <p class="lead">Dein Geld kommt, sobald das Lager die Ware geprüft hat.</p>`;
  return `<div class="screen"><div class="bar"><span class="ib">${back}</span><span class="wm" style="margin:0 auto">Sternwerk</span><span class="ib">${bag}</span></div>${body}</div>`;
 }
 
 function vDash(){
- const live=s.step>=1,sold=s.step>=2;
- const ang=BASE.ang+(live?1:0),weiter=BASE.weiter+(sold?1:0),offen=BASE.offen+(s.step===1?1:0);
+ const live=s.step>=1,sold=s.step>=2&&s.step<5;
+ const ang=BASE.ang+(live?1:0),weiter=BASE.weiter+(sold?1:0),offen=BASE.offen+(s.step===1?1:0),zur=BASE.zurueck+(s.step===5?1:0);
  const umsatz=BASE.umsatz+(sold?offer():0);
- const parts=[["Weitergegeben",weiter,"var(--ja)"],["Behalten lassen",BASE.behalten,"var(--blau)"],["Normal zurück",BASE.zurueck,"#9A9AA6"],["Im Angebot",offen,"#ffffff3d"]];
+ const parts=[["Weitergegeben",weiter,"var(--ja)"],["Behalten lassen",BASE.behalten,"var(--blau)"],["Normal zurück",zur,"#9A9AA6"],["Im Angebot",offen,"#ffffff3d"]];
  const tot=parts.reduce((a,p)=>a+p[1],0);
+ const oStat=s.step===0?[`${watchO()} warten per Glocke`,""]:s.step===1?[`im Angebot · ${s.wait} Tage`,"live"]:s.step===2?["verkauft","ok"]:s.step===3?["unterwegs zu B","ok"]:["normal zurück",""];
  const rows=[
-  ["Sternenhimmel-Projektor Orbit",eur(offer()),s.step===0?"noch keine Retoure":s.step===1?`im Angebot · ${s.wait} Tage`:s.step===2?"verkauft":"unterwegs zu B",s.step===1?"live":s.step>=2?"ok":""],
+  ["Sternenhimmel-Projektor Orbit",eur(offer()),...oStat],
   ["Mini-Massagepistole",eur(27.9),"im Angebot · 4 Tage","live"],
-  ["LED-Spiegel rund",eur(24.5),"im Angebot · 6 Tage","live"],
+  ["LED-Spiegel rund",eur(24.5),"im Angebot · 2 Tage","live"],
   ["Haarglätter kabellos",eur(31),"verkauft","ok"],
   ["Handyhalterung Auto",eur(9.9),"behalten lassen",""]];
  return `<div class="wide">
@@ -247,7 +280,7 @@ function vDash(){
   <div class="kpis">
    <div class="tile acc"><span>Umsatz aus Retouren</span><strong>${eur(umsatz)}</strong></div>
    <div class="tile"><span>Weitergegeben</span><strong>${weiter}<small style="font-size:18px;color:var(--sub)"> / ${ang}</small></strong></div>
-   <div class="tile"><span>Pakete ins Lager gespart</span><strong>${weiter}</strong></div>
+   <div class="tile"><span>Warten per Glocke auf eine Retoure</span><strong>${BASE.watchAll+(s.bell?1:0)}</strong></div>
    <div class="tile"><span>Unsere Gebühr, 2 € je Weitergabe</span><strong>${eur(weiter*FEE)}</strong></div>
   </div>
   <div class="dash">
@@ -259,17 +292,24 @@ function vDash(){
    </div>
    <div class="col">
     <div class="panel set">
-     <div><div class="hd"><b>Rabatt auf Retouren</b><span id="disc-v">${eur(s.disc)}</span></div>
+     <div><div class="hd"><b>Rabatt für Kunde B</b><span id="disc-v">${eur(s.disc)}</span></div>
       <input type="range" id="disc" min="0" max="20" step="1" value="${s.disc}" aria-label="Rabatt in Euro">
-      <p class="fine" style="text-align:left">Etwa so viel, wie dich eine normale Retoure kostet.</p></div>
-     <div><p class="lab" style="margin-left:0">Wie lange anbieten?</p><div class="chips">${[3,5,7,14].map(d=>`<button class="chip" data-wait="${d}" aria-pressed="${s.wait===d}">${d} Tage</button>`).join("")}</div></div>
+      <p class="fine" style="text-align:left">Rabatt, Bonus und Gebühr zusammen unter deinen Kosten für eine normale Retoure halten.</p></div>
+     <div><p class="lab" style="margin-left:0">Bonus für Kunde A, der weitergibt</p><div class="chips">${[0,2,3,5].map(d=>`<button class="chip" data-bonus="${d}" aria-pressed="${s.bonus===d}">${d?d+" € Gutschein":"Keiner"}</button>`).join("")}</div></div>
+     <div><p class="lab" style="margin-left:0">Wie lange höchstens warten?</p><div class="chips">${[3,5,7].map(d=>`<button class="chip" data-wait="${d}" aria-pressed="${s.wait===d}">${d} Tage</button>`).join("")}</div></div>
      <div><p class="lab" style="margin-left:0">Nie als Retoure anbieten</p>
       ${[["kos","Kosmetik und Pflege"],["unt","Unterwäsche"],["leb","Lebensmittel"]].map(([k,t])=>`<label class="sw"><span>${t}</span><input type="checkbox" class="switch" role="switch" id="x-${k}" data-k="${k}" ${s.excl[k]?"checked":""}></label>`).join("")}</div>
     </div>
     <div class="panel test">
-     <div class="n"><div><strong>${s.cart}</strong><small>Neu gekauft</small></div><div><strong style="color:var(--ja)">${s.ret}</strong><small>Retoure gekauft</small></div></div>
-     <button class="pill" id="b-reset">Neu starten</button>
-     <p class="fine" style="text-align:left;width:100%">Testzähler für den Fake-Door-Test. Alle anderen Zahlen sind Beispieldaten.</p>
+     <div class="counts">
+      <div><strong>${s.cBell}</strong><small>Glocke an</small></div>
+      <div><strong style="color:var(--ja)">${s.cWeiter}</strong><small>A gibt weiter</small></div>
+      <div><strong>${s.cNormal}</strong><small>A normal zurück</small></div>
+      <div><strong style="color:var(--ja)">${s.ret}</strong><small>B kauft Retoure</small></div>
+      <div><strong>${s.cart}</strong><small>B kauft neu</small></div>
+     </div>
+     <div class="acts"><button class="pill" id="b-reset">Neu starten</button><button class="pill" id="b-zero">Zähler auf 0</button></div>
+     <p class="fine" style="text-align:left;width:100%">Testzähler für die Tests mit der anderen Gruppe. „Neu starten“ behält sie. Alle anderen Zahlen sind Beispieldaten.</p>
     </div>
    </div>
   </div></div>`;
@@ -278,9 +318,10 @@ function vDash(){
 function toast(t){const e=$("toast");e.textContent=t;e.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("show"),2000)}
 
 function render(){
- $("steps").innerHTML=[0,1,2,3].map(i=>`<i class="${s.step>i||s.step===3?"on":""}"></i>`).join("");
+ const done=s.step===5?1:s.step===3?4:s.step;
+ $("steps").innerHTML=[0,1,2,3].map(i=>`<i class="${i<done?"on":""}"></i>`).join("");
  const n=NEXT[s.step];
- $("next").innerHTML=`<span>Schritt ${s.step+1} von 4 · <b></b></span>${s.view!==n[1]?`<button class="pill" id="b-next">${n[2]} →</button>`:""}`;
+ $("next").innerHTML=`<span>${s.step===5?"Ende":`Schritt ${s.step+1} von 4`} · <b></b></span>${s.view!==n[1]?`<button class="pill" id="b-next">${n[2]} →</button>`:""}`;
  $("next").querySelector("b").textContent=n[0];
  for(const v of VIEWS){$("v-"+v).hidden=s.view!==v;$("t-"+v).setAttribute("aria-selected",s.view===v)}
  $("v-shop").innerHTML=vShop();$("v-retoure").innerHTML=vRet();$("v-haendler").innerHTML=vDash();
@@ -293,19 +334,27 @@ document.addEventListener("click",e=>{
  const d=b.dataset;
  if(d.v)return go(d.v);
  if(d.pick)s.pick=d.pick;
+ else if(d.path)s.path=d.path;
  else if(d.why)s.why=d.why;
  else if(d.cond)s.cond=d.cond;
  else if(d.wait)s.wait=+d.wait;
+ else if(d.bonus)s.bonus=+d.bonus;
  else switch(b.id){
   case "b-next":return go(NEXT[s.step][1]);
+  case "b-bell":s.bell=!s.bell;if(s.bell){s.cBell++;toast("Glocke an: Wir melden uns")}break;
   case "b-buy":
    if(s.pick==="ret"){s.ret++;s.step=2;$("sh-p").textContent=`Der Projektor kommt als Retoure für ${eur(offer())} direkt von einem anderen Kunden zu dir, in 1–3 Tagen.`;$("sheet").classList.add("open");setTimeout(()=>$("sh-ok").focus())}
    else{s.cart++;toast("Im Warenkorb")}
    break;
   case "sh-ok":$("sheet").classList.remove("open");break;
-  case "b-anm":s.step=1;s.pick="ret";toast("Retoure angemeldet");break;
+  case "b-anm":
+   if(s.path==="weiter"){s.cWeiter++;s.step=1;s.pick="ret";toast(s.bell?"Retoure angemeldet, Kunde B ist benachrichtigt":"Retoure angemeldet")}
+   else{s.cNormal++;s.step=5;toast("Normale Rücksendung angemeldet")}
+   break;
+  case "b-normal":s.cNormal++;s.cWeiter=Math.max(0,s.cWeiter-1);s.step=5;toast("Normale Rücksendung angemeldet");break;
   case "b-scan":s.step=3;toast(`${eur(PRICE)} erstattet`);break;
-  case "b-reset":{const c=s.cart,r=s.ret;s=structuredClone(S0);s.cart=c;s.ret=r;location.hash="retoure";toast("Neu gestartet, Testzähler bleiben");break}
+  case "b-reset":s=Object.assign(structuredClone(S0),{disc:s.disc,wait:s.wait,bonus:s.bonus,excl:s.excl,cart:s.cart,ret:s.ret,cBell:s.cBell,cWeiter:s.cWeiter,cNormal:s.cNormal});location.hash="shop";toast("Neu gestartet, Zähler bleiben");break;
+  case "b-zero":Object.assign(s,{cart:0,ret:0,cBell:0,cWeiter:0,cNormal:0});toast("Zähler auf 0");break;
   default:return;
  }
  render();save();
@@ -321,6 +370,7 @@ addEventListener("hashchange",()=>{const v=location.hash.slice(1);if(VIEWS.inclu
 
 function start(d){
  s=Object.assign(structuredClone(S0),d&&typeof d.step==="number"?d:{});
+ if(!NEXT[s.step])s.step=0;
  const v=location.hash.slice(1);if(VIEWS.includes(v))s.view=v;
  render();
 }

@@ -25,3 +25,6 @@ Gruppenprojekt im Modul Geschäftsmodelle (DHBW), Design-Thinking-Workshop am 21
 
 ## Präsentation
 - `04_Praesentation/Executive-Summary.md`: Text und Quellen der Executive-Summary-Folie
+
+## Entscheidungen
+- `02_Workshop/Entscheidungen-Kunde-A-B-Datenschutz.md`: Anreiz für Kunde A (statt AGB-Pflicht), Glocke für Kunde B, Datenschutz beim Versand
